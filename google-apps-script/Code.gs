@@ -22,7 +22,7 @@ function doPost(e) {
     const row = [new Date(), name, contact, clean_(d.services, 200), clean_(d.budget, 60),
                  clean_(d.deadline, 60), clean_(d.message, 2000), clean_(d.lang, 5).toUpperCase(), clean_(d.page, 300)];
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = book_();
     const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) { sh.appendRow(HEADERS); sh.setFrozenRows(1); sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold"); }
     sh.appendRow(row.map(safeCell_));
@@ -45,6 +45,20 @@ function doPost(e) {
 
 // Проверка в браузере: открой ссылку /exec — должно показать {"ok":true,"hello":"..."}
 function doGet() { return json_({ ok: true, hello: "Форма заявок работает" }); }
+
+// Таблица: та, к которой привязан скрипт; если скрипт создан отдельно — своя таблица «Заявки с сайта» на Диске
+function book_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("SHEET_ID");
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create("Заявки с сайта");
+  props.setProperty("SHEET_ID", ss.getId());
+  return ss;
+}
+// Запусти один раз вручную (▶ Run → setup), чтобы выдать доступы и создать таблицу
+function setup() { Logger.log(book_().getUrl()); }
 
 function clean_(v, max) { return String(v == null ? "" : v).trim().slice(0, max); }
 // Не даём строкам вида =HYPERLINK(...) выполниться как формула
