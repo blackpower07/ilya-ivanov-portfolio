@@ -13,8 +13,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23121110'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ECEAE5'/%3E%3Ccircle cx='16' cy='7.5' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='8.6' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='23.4' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300..700;1,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="ru" href="ru/">
+<link rel="preload" as="image" href="media/v/seven-sm.jpg">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -29,11 +31,15 @@
   <div class="wrap top__row">
     <a class="mark" href="#main" aria-label="Ilya Ivanov, back to top">Ilya Ivanov</a>
     <nav class="nav" aria-label="Sections">
-      <a class="roll" href="#films"><span data-t="Films">Films</span></a>
-      <a class="roll" href="#stills"><span data-t="Stills">Stills</span></a>
-      <a class="roll" href="#about"><span data-t="About">About</span></a>
-      <a class="roll" href="#services"><span data-t="Services">Services</span></a>
-      <a class="nav__cta roll" href="#contact"><span data-t="Start a project">Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <div class="fnav" id="fnav">
+        <a href="#films" data-sec="films">Films</a>
+        <a href="#stills" data-sec="stills">Stills</a>
+        <a href="#about" data-sec="about">About</a>
+        <a href="#services" data-sec="services">Services</a>
+        <span class="fnav__frame" aria-hidden="true"></span>
+      </div>
+      <a class="lang mono" href="ru/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <a class="cta" href="#contact"><span class="cta__clap" aria-hidden="true"></span><span class="cta__label">Start a project</span></a>
     </nav>
   </div>
 </header>
@@ -225,10 +231,30 @@
       <div class="flow">
         <h3 class="flow__title">How we work</h3>
         <ol class="flow__list">
-          <li><span class="flow__n">01</span><span class="flow__when mono">Today</span><h4>Brief</h4><p>Fill in the form below. Two lines are enough.</p></li>
-          <li><span class="flow__n">02</span><span class="flow__when mono">Within a day</span><h4>Call</h4><p>Twenty minutes to agree the format, the dates and the price.</p></li>
-          <li><span class="flow__n">03</span><span class="flow__when mono">Shoot day</span><h4>Filming</h4><p>I film with you, or you send me your files.</p></li>
-          <li><span class="flow__n">04</span><span class="flow__when mono">Delivery</span><h4>Edit</h4><p>A first cut, two rounds of changes, files for every platform.</p></li>
+          <li class="station station--brief">
+            <div class="station__vis" aria-hidden="true">
+              <div class="vbrief"><span class="vbrief__l">Name</span><span class="vbrief__f">Maria</span><span class="vbrief__l">About the project</span><span class="vbrief__f vbrief__f--type">A vlog about Barcelona<i></i></span></div>
+            </div>
+            <span class="flow__n">01</span><span class="flow__when mono">Today</span><h4>Brief</h4><p>Fill in the form below. Two lines are enough.</p>
+          </li>
+          <li class="station station--call">
+            <div class="station__vis" aria-hidden="true">
+              <svg class="vcall" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="vcall__track"/><circle cx="60" cy="60" r="50" class="vcall__arc" pathLength="60"/><text x="60" y="66" text-anchor="middle">20:00</text></svg>
+            </div>
+            <span class="flow__n">02</span><span class="flow__when mono">Within a day</span><h4>Call</h4><p>Twenty minutes to agree the format, the dates and the price.</p>
+          </li>
+          <li class="station station--shoot">
+            <div class="station__vis" aria-hidden="true">
+              <div class="vshoot" style="--img:url(media/v/terrace-sm.jpg)"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="vshoot__rec mono">REC 00:12</span><span class="vshoot__iso mono">ISO 400 · 1/50</span></div>
+            </div>
+            <span class="flow__n">03</span><span class="flow__when mono">Shoot day</span><h4>Filming</h4><p>I film with you, or you send me your files.</p>
+          </li>
+          <li class="station station--edit">
+            <div class="station__vis" aria-hidden="true">
+              <div class="vedit"><span style="--x:4%;--w:30%"></span><span style="--x:36%;--w:18%"></span><span style="--x:56%;--w:38%"></span><span class="t" style="--x:10%;--w:22%"></span><span class="t" style="--x:60%;--w:16%"></span><span class="a" style="--x:0%;--w:96%"></span><b></b></div>
+            </div>
+            <span class="flow__n">04</span><span class="flow__when mono">Delivery</span><h4>Edit</h4><p>A first cut, two rounds of changes, files for every platform.</p>
+          </li>
         </ol>
       </div>
     </div>

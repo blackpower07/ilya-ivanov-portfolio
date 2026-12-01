@@ -42,3 +42,10 @@
 - How we work — тёмная плашка с 4 станциями (Brief, Call, Filming, Edit).
 - Git: репозиторий github.com/blackpower07/ilya-ivanov-portfolio (main). Пушит Илья сам из терминала VS Code (у Claude нет доступа к GitHub). Хостинг: GitHub Pages (Settings → Pages → main / root) → https://blackpower07.github.io/ilya-ivanov-portfolio/
 - В .gitignore: _src, _v1-ru, _old-media (там старые фото с другими людьми — не публиковать).
+
+## 02.12
+- Русская версия: `ru/index.html` (тот же дизайн; `window.ROOT="../"`, пути `../`). Тексты проектов — поле `ru` в projects.js, строки интерфейса — объект `T` в app.js. Правишь EN-разметку — правь и RU.
+- Форма: `formEndpoint` = Apps Script (таблица + письмо, колонка «Язык»); если скрипт не ответил — запасной путь FormSubmit на vonavilya@gmail.com.
+- Облегчение: на load ~1.1 МБ. Плёнка: постеры сразу, видео (640px, -sm) подгружаются по одному после load. Сетка — `-md` (1280), просмотр — 1920. Контактный лист — превью `media/s/t/` (480px).
+- Шапка: меню = плёночная лента с «окошком кадра» (scrollspy в ui.js), кнопка «Start a project» = хлопушка; переключатель EN/RU.
+- How we work: 4 карточки со своими картинками (форма печатается, циферблат 20:00, видоискатель REC, мини-таймлайн).

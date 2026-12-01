@@ -50,34 +50,49 @@ function start() {
   const RL = 1.02, RR = 0.82;          // wound film radius, supply / take-up
   let XR = 5;                          // reel centres at ±XR
 
-  /* ---------- Textures for every media item ---------- */
+  /* ---------- Textures: posters first, videos swapped in one by one after load ---------- */
   const loader = new THREE.TextureLoader();
   const videos = [];
-  const texCache = new Map();
-  function mediaTexture(m) {
+  const texCache = new Map();      // src -> { tex, mats:Set, m }
+  const pendingVideos = [];
+  function prep(t) { t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }
+  function mediaTexture(m, mat) {
     const src = m.type === "video" ? (m.frame || m.src) : m.src;
-    if (texCache.has(src)) return texCache.get(src);
-    let tex;
-    if (m.type === "video" && !reduced) {
-      const v = document.createElement("video");
-      Object.assign(v, { src, muted: true, loop: true, playsInline: true, preload: "auto", crossOrigin: "anonymous" });
-      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-      videos.push(v);
-      tex = new THREE.VideoTexture(v);
-      const aspect = () => v.videoWidth / v.videoHeight;
-      v.addEventListener("loadedmetadata", () => fit(tex, aspect(), m.focus));
-      fit(tex, 16 / 9, m.focus);
-    } else {
-      const url = m.type === "video" ? (m.framePoster || m.poster) : m.src;
-      tex = loader.load(url, (t) => fit(t, t.image.width / t.image.height, m.focus));
+    let e = texCache.get(src);
+    if (!e) {
+      const url = m.type === "video" ? (m.framePoster || m.poster) : (m.thumb || m.src);
+      const tex = prep(loader.load(url, (t) => fit(t, t.image.width / t.image.height, m.focus)));
       fit(tex, 1.5, m.focus);
+      e = { tex, mats: new Set(), m, src };
+      texCache.set(src, e);
+      if (m.type === "video" && !reduced) pendingVideos.push(e);
     }
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.minFilter = THREE.LinearFilter;
-    tex.generateMipmaps = false;
-    texCache.set(src, tex);
-    return tex;
+    if (mat) e.mats.add(mat);
+    return e.tex;
   }
+  function loadNextVideo() {
+    const e = pendingVideos.shift();
+    if (!e) return;
+    const v = document.createElement("video");
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "auto", crossOrigin: "anonymous" });
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    let done = false;
+    const ready = () => {
+      if (done) return; done = true;
+      const vt = prep(new THREE.VideoTexture(v));
+      fit(vt, v.videoWidth ? v.videoWidth / v.videoHeight : 16 / 9, e.m.focus);
+      for (const mat of e.mats) { mat.map = vt; }
+      videos.push(v);
+      if (inView && pageVisible) v.play().catch(() => {});
+      loadNextVideo();
+    };
+    v.addEventListener("canplaythrough", ready, { once: true });
+    v.addEventListener("error", () => { done = true; loadNextVideo(); }, { once: true });
+    setTimeout(ready, 8000);
+    v.src = e.src;
+  }
+  const startVideos = () => (window.requestIdleCallback || setTimeout)(() => { loadNextVideo(); loadNextVideo(); }, { timeout: 1500 });
+  if (document.readyState === "complete") startVideos(); else addEventListener("load", startVideos, { once: true });
   // cover-fit a texture into the WW×WH window
   function fit(t, a, focus = 0.5) {
     const w = WW / WH;
@@ -320,7 +335,8 @@ function start() {
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
       geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
       const sat = { value: 0.3 };
-      const mat = new THREE.MeshBasicMaterial({ map: mediaTexture(f.media), side: THREE.FrontSide, toneMapped: false });
+      const mat = new THREE.MeshBasicMaterial({ side: THREE.FrontSide, toneMapped: false });
+      mat.map = mediaTexture(f.media, mat);
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uSat = sat;
         sh.fragmentShader = "uniform float uSat;\n" + sh.fragmentShader.replace("#include <map_fragment>",

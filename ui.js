@@ -57,3 +57,35 @@
   });
   void lanes;
 })();
+
+/* Film-strip nav: a frame slides to the hovered link and rests on the section in view */
+(() => {
+  const nav = document.getElementById("fnav");
+  if (!nav) return;
+  const frame = nav.querySelector(".fnav__frame");
+  const links = [...nav.querySelectorAll("a")];
+  let active = null;
+  const moveTo = (a) => {
+    if (!a) { nav.classList.remove("has-frame"); return; }
+    frame.style.width = a.offsetWidth + "px";
+    frame.style.transform = `translateX(${a.offsetLeft}px)`;
+    nav.classList.add("has-frame");
+  };
+  links.forEach((a) => a.addEventListener("pointerenter", () => moveTo(a)));
+  nav.addEventListener("pointerleave", () => moveTo(active));
+  const secs = links.map((a) => document.getElementById(a.dataset.sec)).filter(Boolean);
+  function spy() {
+    const mid = innerHeight * 0.35;
+    let cur = null;
+    for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = s.id; }
+    const a = links.find((l) => l.dataset.sec === cur) || null;
+    if (a !== active) {
+      links.forEach((l) => l.classList.toggle("is-active", l === a));
+      active = a;
+      if (!nav.matches(":hover")) moveTo(a);
+    }
+  }
+  addEventListener("scroll", spy, { passive: true });
+  addEventListener("resize", () => moveTo(active));
+  spy();
+})();

@@ -6,7 +6,7 @@
  */
 const NOTIFY_EMAIL = "vonavilya@gmail.com"; // ← куда присылать заявки
 const SHEET_NAME = "Заявки";
-const HEADERS = ["Дата", "Имя", "Контакт", "Что нужно", "Бюджет", "Сроки", "О проекте", "Страница"];
+const HEADERS = ["Дата", "Имя", "Контакт", "Что нужно", "Бюджет", "Сроки", "О проекте", "Язык", "Страница"];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -20,7 +20,7 @@ function doPost(e) {
     if (name.length < 2 || contact.length < 3) return json_({ ok: false, error: "Не заполнены имя или контакт" });
 
     const row = [new Date(), name, contact, clean_(d.services, 200), clean_(d.budget, 60),
-                 clean_(d.deadline, 60), clean_(d.message, 2000), clean_(d.page, 300)];
+                 clean_(d.deadline, 60), clean_(d.message, 2000), clean_(d.lang, 5).toUpperCase(), clean_(d.page, 300)];
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);

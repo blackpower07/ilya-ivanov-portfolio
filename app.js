@@ -3,7 +3,25 @@
 (() => {
   "use strict";
   const SITE = window.SITE || {};
-  const PROJECTS = window.PROJECTS || [];
+  const RU = document.documentElement.lang === "ru";
+  // on the Russian page, Russian titles and descriptions replace the English ones
+  const PROJECTS = (window.PROJECTS || []).map((p) => (RU && p.ru ? { ...p, ...p.ru } : p));
+  window.PROJECTS_L = PROJECTS;
+  const T = RU ? {
+    openNow: "Открыть проект с плёнки", play: "Запустить плёнку", pause: "Остановить плёнку", open: "Открыть проект",
+    photo: "фото", errName: "Напишите, как к вам обращаться", errContact: "Оставьте почту или ник в Телеграме",
+    errTypo: "Похоже на опечатку: нужна почта вида name@mail.ru или ник вида @username",
+    sending: "Отправляем…", send: "Отправить заявку", ok: "Заявка у меня. Отвечу в течение дня.", got: "Получено.",
+    fail: (e) => `Не получилось отправить. Напишите на <a class="link" href="mailto:${e}">${e}</a> или попробуйте ещё раз.`,
+    subject: "Заявка с сайта: ",
+  } : {
+    openNow: "Open the project now on the film", play: "Play the film", pause: "Pause the film", open: "Open the project",
+    photo: "photograph", errName: "Tell me what to call you", errContact: "Leave an email or a Telegram username",
+    errTypo: "Looks like a typo: an email like name@mail.com or a username like @name",
+    sending: "Sending…", send: "Send the brief", ok: "Got it. I'll reply within a day.", got: "Got it.",
+    fail: (e) => `Couldn't send it. Write to <a class="link" href="mailto:${e}">${e}</a> or try again.`,
+    subject: "Brief from the site: ",
+  };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = matchMedia("(hover: hover)").matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -40,14 +58,14 @@
   });
   addEventListener("film:open", (e) => openViewer(e.detail.index, e.detail.k, document.activeElement));
   now.addEventListener("click", () => openViewer(nowIndex, nowK, now));
-  now.setAttribute("aria-label", "Open the project now on the film");
+  now.setAttribute("aria-label", T.openNow);
 
   document.querySelectorAll("[data-scrub]").forEach((b) =>
     b.addEventListener("click", () => window.FILM && window.FILM.scrub(Number(b.dataset.scrub))));
   const pauseBtn = $("#scrubPause");
   const setPaused = (v) => {
     pauseBtn.setAttribute("aria-pressed", String(v));
-    pauseBtn.setAttribute("aria-label", v ? "Play the film" : "Pause the film");
+    pauseBtn.setAttribute("aria-label", v ? T.play : T.pause);
     if (window.FILM) window.FILM.pause(v);
   };
   pauseBtn.addEventListener("click", () => setPaused(pauseBtn.getAttribute("aria-pressed") !== "true"));
@@ -80,11 +98,11 @@
     const b = document.createElement("button");
     b.type = "button";
     b.className = `card card--${n + 1}`;
-    b.setAttribute("aria-label", `${p.title}, ${metaOf(p)}. Open the project`);
+    b.setAttribute("aria-label", `${p.title}, ${metaOf(p)}. ${T.open}`);
     b.innerHTML = `
       <div class="card__media">
         <img src="${coverOf(m)}" alt="" loading="lazy">
-        ${m.type === "video" ? `<video muted loop playsinline preload="none" data-src="${m.src}"></video>` : ""}
+        ${m.type === "video" ? `<video muted loop playsinline preload="none" data-src="${m.md || m.src}"></video>` : ""}
         <span class="card__n mono">${pad2(i + 1)}</span>
       </div>
       <div class="card__row"><span class="card__title">${p.title}</span><span class="card__meta mono">${metaOf(p)}</span></div>`;
@@ -115,7 +133,7 @@
     }
     const w = document.createElement("div");
     w.className = "frame-wrap";
-    w.innerHTML = `<button class="frame" type="button" aria-label="${s.p.title}, photograph ${s.k + 1}"><img src="${s.m.src}" alt="" decoding="async"><span class="frame__no mono">${n + 1}A</span></button>${pencil(n + 1)}`;
+    w.innerHTML = `<button class="frame" type="button" aria-label="${s.p.title}, ${T.photo} ${s.k + 1}"><img src="${s.m.thumb || s.m.src}" alt="" loading="lazy" decoding="async"><span class="frame__no mono">${n + 1}A</span></button>${pencil(n + 1)}`;
     const btn = w.firstElementChild;
     s.el = w; s.n = n;
     btn.addEventListener("pointerenter", () => select(s));
@@ -132,7 +150,7 @@
     const img = new Image();
     img.onload = () => { loupeImg.src = s.m.src; loupe.classList.remove("is-swap"); };
     img.src = s.m.src;
-    loupeImg.alt = `${s.p.title}, photograph ${s.k + 1}`;
+    loupeImg.alt = `${s.p.title}, ${T.photo} ${s.k + 1}`;
     loupeTag.innerHTML = `<span>${pad2(s.n + 1)}A · ${s.p.title}</span><span>${s.p.place || ""}</span>`;
   }
   if (stills.length) { select(stills[0]); loupeImg.src = stills[0].m.src; loupe.classList.remove("is-swap"); }
@@ -218,9 +236,9 @@
     const name = form.elements.name.value.trim();
     const contact = form.elements.contact.value.trim();
     let ok = true;
-    if (name.length < 2) { setErr("name", "Tell me what to call you"); ok = false; } else setErr("name");
-    if (!contact) { setErr("contact", "Leave an email or a Telegram username"); ok = false; }
-    else if (!(emailRe.test(contact) || tgRe.test(contact) || phoneRe.test(contact))) { setErr("contact", "Looks like a typo: an email like name@mail.com or a username like @name"); ok = false; }
+    if (name.length < 2) { setErr("name", T.errName); ok = false; } else setErr("name");
+    if (!contact) { setErr("contact", T.errContact); ok = false; }
+    else if (!(emailRe.test(contact) || tgRe.test(contact) || phoneRe.test(contact))) { setErr("contact", T.errTypo); ok = false; }
     else setErr("contact");
     return ok;
   }
@@ -243,38 +261,38 @@
       page: location.href,
       lang: document.documentElement.lang,
     };
-    if (data.website) { status.textContent = "Got it."; return; }   // honeypot: a bot filled the hidden field
-    submit.disabled = true; submit.firstElementChild.textContent = "Sending…";
+    if (data.website) { status.textContent = T.got; return; }   // honeypot: a bot filled the hidden field
+    submit.disabled = true; submit.firstElementChild.textContent = T.sending;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 15000);
     try {
-      let res;
+      const viaFormSubmit = () => fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: ctrl.signal,
+        body: JSON.stringify({
+          _subject: `${T.subject}${data.name}`, _template: "table", _captcha: "false", _replyto: emailRe.test(data.contact) ? data.contact : undefined,
+          Name: data.name, Contact: data.contact, Needs: data.services || "-", Budget: data.budget || "-", Deadline: data.deadline || "-", Message: data.message || "-", Lang: data.lang, Page: data.page,
+        }),
+      }).then(async (r) => { const o = await r.json().catch(() => ({})); if (!r.ok || o.success === "false" || o.success === false) throw new Error("formsubmit"); });
+      let sent = false;
       if (SITE.formEndpoint) {
-        // Google Apps Script: row in the sheet + email
-        res = await fetch(SITE.formEndpoint, {
-          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data), signal: ctrl.signal,
-        });
-      } else {
-        // FormSubmit: straight to the inbox
-        res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
-          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: ctrl.signal,
-          body: JSON.stringify({
-            _subject: `Brief from the site: ${data.name}`, _template: "table", _captcha: "false", _replyto: emailRe.test(data.contact) ? data.contact : undefined,
-            Name: data.name, Contact: data.contact, Needs: data.services || "-", Budget: data.budget || "-", Deadline: data.deadline || "-", Message: data.message || "-", Page: data.page,
-          }),
-        });
+        // Google Apps Script: a row in the sheet + an email
+        try {
+          const res = await fetch(SITE.formEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data), signal: ctrl.signal });
+          const out = await res.json();
+          sent = res.ok && out.ok !== false;
+        } catch (_) { sent = false; }
       }
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.ok === false || out.success === "false" || out.success === false) throw new Error(out.error || res.status);
+      // fallback: straight to the inbox
+      if (!sent) await viaFormSubmit();
       form.reset();
       status.className = "form__status is-ok";
-      status.textContent = "Got it. I'll reply within a day.";
+      status.textContent = T.ok;
     } catch (err) {
       status.className = "form__status is-err";
-      status.innerHTML = `Couldn't send it. Write to <a class="link" href="mailto:${SITE.email}">${SITE.email}</a> or try again.`;
+      status.innerHTML = T.fail(SITE.email);
     } finally {
       clearTimeout(timer);
-      submit.disabled = false; submit.firstElementChild.textContent = "Send the brief";
+      submit.disabled = false; submit.firstElementChild.textContent = T.send;
     }
   });
 })();
