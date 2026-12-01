@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilya Ivanov: filmmaker and editor</title>
+<meta name="description" content="Ilya Ivanov shoots and edits YouTube films, reels and shorts, and takes portraits. Based in Barcelona and Paris, working across Europe.">
+<meta property="og:title" content="Ilya Ivanov: filmmaker and editor">
+<meta property="og:description" content="YouTube films, reels, shorts and portraits, shot and cut by one person.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/share.jpg">
+<meta name="theme-color" content="#ECEAE5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23121110'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ECEAE5'/%3E%3Ccircle cx='16' cy='7.5' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='8.6' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='23.4' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300..700;1,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#main" aria-label="Ilya Ivanov, back to top">Ilya Ivanov</a>
+    <nav class="nav" aria-label="Sections">
+      <a class="roll" href="#films"><span data-t="Films">Films</span></a>
+      <a class="roll" href="#stills"><span data-t="Stills">Stills</span></a>
+      <a class="roll" href="#about"><span data-t="About">About</span></a>
+      <a class="roll" href="#services"><span data-t="Services">Services</span></a>
+      <a class="nav__cta roll" href="#contact"><span data-t="Start a project">Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero: the name, and a film running from reel to reel -->
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="hero__name">
+      <span class="hero__l1">Ilya</span>
+      <span class="hero__l2">Ivanov</span>
+      <span class="sr">, filmmaker and editor</span>
+    </h1>
+    <div class="stage" id="stage" aria-label="A film strip with my work. Hover a frame to stop the film, drag sideways to wind it, click to open the project."></div>
+    <ul class="stage__fallback" id="fallback" aria-hidden="true"></ul>
+
+    <div class="wrap hero__foot">
+      <p class="hero__lede">Filmmaker, editor and photographer based in Europe, between Barcelona and Paris. YouTube films, reels and portraits: shot, cut and graded by one person.</p>
+      <button class="now" id="now" type="button" aria-live="polite">
+        <span class="now__num mono" id="nowNum">01 / 07</span>
+        <span class="now__title" id="nowTitle">Seven Mistakes</span>
+        <span class="now__meta mono" id="nowMeta">YouTube film · France</span>
+      </button>
+      <div class="scrub" role="group" aria-label="Film controls">
+        <button class="scrub__btn" type="button" data-scrub="-1" aria-label="Wind back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="scrub__btn" type="button" id="scrubPause" aria-label="Pause the film" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 6v12M15 6v12"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <button class="scrub__btn" type="button" data-scrub="1" aria-label="Wind forward">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Approach -->
+  <section class="approach" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <p class="kicker mono"><span>01</span> Approach</p>
+      <h2 id="approach-title" class="statement">I learned to edit on my own YouTube channel, working out why people leave at minute three. <span class="dim">Now I cut for other people.</span></h2>
+      <!-- How I edit, drawn as an editing timeline: V2 titles, V1 picture, A1 sound, OUT the shorts exported from it -->
+      <div class="tl" id="tl" aria-hidden="true">
+        <div class="tl__ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+        <div class="tl__row" data-lane="v2"><span class="tl__head"><b>V2</b>Titles</span>
+          <div class="tl__lane">
+            <span class="tc tc--title" style="--x:3%;--w:16%">Why people leave</span>
+            <span class="tc tc--title" style="--x:34%;--w:12%">Chapter 1</span>
+            <span class="tc tc--title" style="--x:61%;--w:12%">Chapter 2</span>
+            <span class="tc tc--title" style="--x:84%;--w:13%">Subscribe</span>
+          </div>
+        </div>
+        <div class="tl__row" data-lane="v1"><span class="tl__head"><b>V1</b>Picture</span>
+          <div class="tl__lane">
+            <span class="tc tc--pic" style="--x:0%;--w:14%;--img:url(media/v/seven-sm.jpg)"></span>
+            <span class="tc tc--pic" style="--x:14.4%;--w:8%;--img:url(media/v/park-sm.jpg)"></span>
+            <span class="tc tc--pic" style="--x:22.8%;--w:17%;--img:url(media/v/terrace-sm.jpg)"></span>
+            <span class="tc tc--pic" style="--x:40.2%;--w:7%;--img:url(media/v/church-sm.jpg)"></span>
+            <span class="tc tc--pic" style="--x:47.6%;--w:15%;--img:url(media/v/home-sm.jpg)"></span>
+            <span class="tc tc--pic" style="--x:63%;--w:9%;--img:url(media/v/eiffel-sm.jpg)"></span>
+            <span class="tc tc--pic" style="--x:72.4%;--w:14%;--img:url(media/v/seine-sm.jpg)"></span>
+            <span class="tc tc--pic" style="--x:86.8%;--w:13.2%;--img:url(media/v/willow-sm.jpg)"></span>
+          </div>
+        </div>
+        <div class="tl__row" data-lane="a1"><span class="tl__head"><b>A1</b>Sound</span>
+          <div class="tl__lane"><span class="tc tc--wave" style="--x:0%;--w:100%"><svg class="wave" preserveAspectRatio="none" viewBox="0 0 400 40"></svg></span></div>
+        </div>
+        <div class="tl__row" data-lane="out"><span class="tl__head"><b>OUT</b>Shorts</span>
+          <div class="tl__lane">
+            <span class="tc tc--out" style="--x:6%;--w:12%">Short 1</span>
+            <span class="tc tc--out" style="--x:38%;--w:14%">Short 2</span>
+            <span class="tc tc--out" style="--x:70%;--w:11%">Short 3</span>
+          </div>
+        </div>
+        <span class="tl__head-line"><i class="tl__tc mono" id="tlTc">00:00:00</i></span>
+      </div>
+      <ol class="rules2">
+        <li data-lane="v1"><span class="key mono">V1 · Picture</span><h3>Pace first</h3><p>Every cut earns its place. If a shot doesn't move the story, it goes, however pretty it is.</p></li>
+        <li data-lane="v2"><span class="key mono">V2 · Titles</span><h3>Made for the phone</h3><p>Titles you can read on a small screen and framing that survives a 9:16 crop.</p></li>
+        <li data-lane="a1"><span class="key mono">A1 · Sound</span><h3>Sound before polish</h3><p>People forgive a soft shot, never bad sound. Voices cleaned, music under the words, not on top of them.</p></li>
+        <li data-lane="out"><span class="key mono">OUT · Shorts</span><h3>One shoot, many films</h3><p>A long video comes back with shorts cut from it, so one day of filming keeps working for weeks.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Films -->
+  <section class="films" id="films" aria-labelledby="films-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono"><span>02</span> Films</p>
+        <h2 id="films-title" class="sec-title">Selected films</h2>
+        <p class="sec-note">YouTube films, vlogs, shorts and reels. Click a film to watch it larger.</p>
+      </div>
+      <div class="reels" id="reels"></div>
+    </div>
+  </section>
+
+  <!-- 4. Stills: a contact sheet and a loupe -->
+  <section class="stills" id="stills" aria-labelledby="stills-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono"><span>03</span> Stills</p>
+        <h2 id="stills-title" class="sec-title">Contact sheet</h2>
+        <p class="sec-note">Portrait sessions and city walks. Hover a frame to look closer, click to open it.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet__film" id="sheet"></div>
+        <button class="loupe" id="loupe" type="button" aria-label="Open this photograph">
+          <img id="loupeImg" alt="" width="1600" height="1066">
+          <span class="loupe__tag mono" id="loupeTag"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. About -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <figure class="about__photo">
+        <img src="media/ilya-rome.jpg" alt="Ilya Ivanov on a terrace above Rome at sunset, the city and a dome behind him" loading="lazy" width="1100" height="1422">
+      </figure>
+      <div class="about__text">
+        <p class="kicker mono"><span>04</span> About</p>
+        <h2 id="about-title" class="sec-title">Hi, I'm Ilya</h2>
+        <p class="about__lead">I started with my own channel: filming myself, cutting every video and reading the retention graph like a script note.</p>
+        <p>Now I do the same for other people. The edit keeps its pace, titles read on a phone, and one long video turns into five short ones. I shoot people, cities and the light between them.</p>
+        <dl class="facts">
+          <div><dt class="mono">Based in</dt><dd>Europe: Barcelona and Paris</dd></div>
+          <div><dt class="mono">Camera</dt><dd>Fujifilm</dd></div>
+          <div><dt class="mono">Edit and colour</dt><dd>DaVinci Resolve</dd></div>
+          <div><dt class="mono">Formats</dt><dd>16:9, 9:16, stills</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Services and process -->
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono"><span>05</span> Services</p>
+        <h2 id="services-title" class="sec-title">What I make</h2>
+        <p class="sec-note">I quote after a short call: the price depends on length, shooting days and the deadline.</p>
+      </div>
+      <div class="svc">
+        <details class="svc__item">
+          <summary><span class="svc__n mono">01</span><span class="svc__t">YouTube film, start to finish</span><span class="svc__s">Structure, filming, edit, titles, music and thumbnail. Two rounds of changes included.</span><span class="svc__plus" aria-hidden="true"></span></summary>
+          <ul class="scenes">
+            <li><span class="mono">SC 01</span>Talking head at home in warm practical light</li>
+            <li><span class="mono">SC 02</span>Walk-and-talk through the city, one lav mic, no crew</li>
+            <li><span class="mono">SC 03</span>B-roll of your day: coffee, desk, street, train</li>
+            <li><span class="mono">SC 04</span>A cold open and chapter titles that hold the viewer</li>
+            <li><span class="mono">SC 05</span>Thumbnail portraits shot on the same day</li>
+          </ul>
+        </details>
+        <details class="svc__item">
+          <summary><span class="svc__n mono">02</span><span class="svc__t">Reels and Shorts</span><span class="svc__s">Cut from your long video or filmed from scratch. 9:16, captions and a hook in the first second.</span><span class="svc__plus" aria-hidden="true"></span></summary>
+          <ul class="scenes">
+            <li><span class="mono">SC 01</span>A hook line straight to camera in the first second</li>
+            <li><span class="mono">SC 02</span>Five shorts cut from one long interview</li>
+            <li><span class="mono">SC 03</span>Vertical B-roll shot for 9:16, not cropped from 16:9</li>
+            <li><span class="mono">SC 04</span>Captions set in your typeface and colours</li>
+            <li><span class="mono">SC 05</span>A city-in-60-seconds reel for a launch or a trip</li>
+          </ul>
+        </details>
+        <details class="svc__item">
+          <summary><span class="svc__n mono">03</span><span class="svc__t">Photo sessions</span><span class="svc__s">Portraits, city walks, couples. Every selected frame colour-graded.</span><span class="svc__plus" aria-hidden="true"></span></summary>
+          <ul class="scenes">
+            <li><span class="mono">SC 01</span>Golden-hour portraits on a rooftop or a terrace</li>
+            <li><span class="mono">SC 02</span>A walk through Barcelona or Paris, from street to café</li>
+            <li><span class="mono">SC 03</span>Blue-hour portraits under the street lamps</li>
+            <li><span class="mono">SC 04</span>Profile photos for your channel, site and press</li>
+            <li><span class="mono">SC 05</span>Behind-the-scenes stills on your video shoot</li>
+          </ul>
+        </details>
+        <details class="svc__item">
+          <summary><span class="svc__n mono">04</span><span class="svc__t">Editing your footage</span><span class="svc__s">Send the files, get a finished film: retakes removed, colour, sound and titles.</span><span class="svc__plus" aria-hidden="true"></span></summary>
+          <ul class="scenes">
+            <li><span class="mono">SC 01</span>A two-hour raw talk cut to a tight twenty minutes</li>
+            <li><span class="mono">SC 02</span>Phone and camera footage matched in one grade</li>
+            <li><span class="mono">SC 03</span>Noisy street audio cleaned, music under the voice</li>
+            <li><span class="mono">SC 04</span>Subtitles and on-screen titles</li>
+            <li><span class="mono">SC 05</span>Versions for YouTube, Reels and TikTok from one edit</li>
+          </ul>
+        </details>
+      </div>
+      <div class="flow">
+        <h3 class="flow__title">How we work</h3>
+        <ol class="flow__list">
+          <li><span class="flow__n">01</span><span class="flow__when mono">Today</span><h4>Brief</h4><p>Fill in the form below. Two lines are enough.</p></li>
+          <li><span class="flow__n">02</span><span class="flow__when mono">Within a day</span><h4>Call</h4><p>Twenty minutes to agree the format, the dates and the price.</p></li>
+          <li><span class="flow__n">03</span><span class="flow__when mono">Shoot day</span><h4>Filming</h4><p>I film with you, or you send me your files.</p></li>
+          <li><span class="flow__n">04</span><span class="flow__when mono">Delivery</span><h4>Edit</h4><p>A first cut, two rounds of changes, files for every platform.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <p class="kicker mono"><span>06</span> Contact</p>
+        <h2 id="contact-title" class="sec-title">Tell me about the project</h2>
+        <p>A couple of lines is enough. I reply within a day and suggest a time for a call.</p>
+        <p class="contact__alt">Or write me directly: <a class="link" id="mailLink" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a></p>
+      </div>
+
+      <form class="form" id="briefForm" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <p class="field__err" id="f-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-contact">Email or Telegram</label>
+          <input id="f-contact" name="contact" type="text" autocomplete="email" required maxlength="120" placeholder="name@mail.com or @username">
+          <p class="field__err" id="f-contact-err"></p>
+        </div>
+        <fieldset class="field">
+          <legend>What you need</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="services" value="YouTube film"><span>YouTube film</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Reels and Shorts"><span>Reels and Shorts</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Photo session"><span>Photo session</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Editing footage"><span>Editing your footage</span></label>
+          </div>
+        </fieldset>
+        <div class="field field--half">
+          <label for="f-budget">Budget</label>
+          <select id="f-budget" name="budget">
+            <option value="">Not sure yet</option>
+            <option>Under €300</option>
+            <option>€300–800</option>
+            <option>€800–2,000</option>
+            <option>Over €2,000</option>
+          </select>
+        </div>
+        <div class="field field--half">
+          <label for="f-when">Deadline</label>
+          <select id="f-when" name="deadline">
+            <option value="">No rush</option>
+            <option>Within a week</option>
+            <option>This month</option>
+            <option>In 1–3 months</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">About the project</label>
+          <textarea id="f-msg" name="message" rows="4" maxlength="2000" placeholder="What we're filming, for which platform, examples you like"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="form__foot">
+          <button class="btn" type="submit" id="submitBtn"><span>Send the brief</span></button>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot__links" aria-label="Contacts">
+      <a class="link" id="footMail" href="mailto:vonavilya@gmail.com">Email</a>
+      <a class="link" id="footTg" href="https://t.me/" rel="noopener">Telegram</a>
+      <a class="link" id="footYt" href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a class="link" id="footIg" href="https://www.instagram.com/" rel="noopener">Instagram</a>
+    </nav>
+    <p class="foot__word" aria-hidden="true">Ilya Ivanov</p>
+    <p class="foot__copy mono"><span>IVANOV 400</span><span>Barcelona · Paris · <span id="year"></span></span></p>
+  </div>
+</footer>
+
+<!-- Project viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+  <div class="viewer__bar">
+    <span class="mono" id="vNum"></span>
+    <button class="viewer__close" type="button" id="vClose" aria-label="Close the project">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="viewer__stage" id="vStage"></div>
+  <div class="viewer__info">
+    <div>
+      <h2 class="viewer__title" id="vTitle"></h2>
+      <p class="mono viewer__meta" id="vMeta"></p>
+    </div>
+    <p class="viewer__desc" id="vDesc"></p>
+    <div class="viewer__nav">
+      <button class="btn btn--ghost" type="button" id="vPrev">Previous project</button>
+      <button class="btn btn--ghost" type="button" id="vNext">Next project</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="projects.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script type="module" src="film.js"></script>
+</body>
+</html>

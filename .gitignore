@@ -1,0 +1,7 @@
+.DS_Store
+._*
+_src/
+_v1-ru/
+_old-media/
+.taste-skill/
+node_modules/
