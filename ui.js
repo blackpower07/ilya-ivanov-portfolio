@@ -105,20 +105,14 @@
   box.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
 })();
 
-/* Start a project: the button leans toward the cursor and the fill starts where the cursor came in */
+/* Copy the email with one click */
 (() => {
-  const cta = document.querySelector(".cta");
-  if (!cta || !matchMedia("(hover: hover)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const label = cta.querySelector(".cta__label");
-  const pos = (e) => { const r = cta.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }; };
-  cta.addEventListener("pointerenter", (e) => { const p = pos(e); cta.style.setProperty("--mx", p.x + "px"); cta.style.setProperty("--my", p.y + "px"); });
-  cta.addEventListener("pointermove", (e) => {
-    const p = pos(e), dx = p.x - p.w / 2, dy = p.y - p.h / 2;
-    cta.style.transform = `translate(${dx * 0.18}px, ${dy * 0.3}px)`;
-    label.style.transform = `translate(${dx * 0.06}px, ${dy * 0.1}px)`;
-  });
-  cta.addEventListener("pointerleave", (e) => {
-    const p = pos(e); cta.style.setProperty("--mx", p.x + "px"); cta.style.setProperty("--my", p.y + "px");
-    cta.style.transform = ""; label.style.transform = "";
+  const btn = document.getElementById("copyMail"), link = document.getElementById("mailLink");
+  if (!btn || !link) return;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(link.textContent.trim()); } catch (_) { return; }
+    btn.classList.add("is-done"); btn.parentElement.classList.add("is-done");
+    btn.parentElement.setAttribute("data-copied", btn.dataset.copied);
+    setTimeout(() => { btn.classList.remove("is-done"); btn.parentElement.classList.remove("is-done"); }, 1800);
   });
 })();

@@ -14,6 +14,7 @@
     sending: "Отправляем…", send: "Отправить заявку", ok: "Заявка у меня. Отвечу в течение дня.", got: "Получено.",
     fail: (e) => `Не получилось отправить. Напишите на <a class="link" href="mailto:${e}">${e}</a> или попробуйте ещё раз.`,
     subject: "Заявка с сайта: ",
+    sentTitle: "Заявка у меня!", sentText: (n) => `Спасибо, ${n}. Отвечу в течение дня и предложу время для созвона.`, again: "Отправить ещё одну",
   } : {
     openNow: "Open the project now on the film", play: "Play the film", pause: "Pause the film", open: "Open the project",
     photo: "photograph", errName: "Tell me what to call you", errContact: "Leave an email or a Telegram username",
@@ -21,6 +22,7 @@
     sending: "Sending…", send: "Send the brief", ok: "Got it. I'll reply within a day.", got: "Got it.",
     fail: (e) => `Couldn't send it. Write to <a class="link" href="mailto:${e}">${e}</a> or try again.`,
     subject: "Brief from the site: ",
+    sentTitle: "Brief received!", sentText: (n) => `Thank you, ${n}. I'll reply within a day and suggest a time for a call.`, again: "Send another one",
   };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = matchMedia("(hover: hover)").matches;
@@ -232,18 +234,40 @@
     input.setAttribute("aria-invalid", msg ? "true" : "false");
     if (msg) input.setAttribute("aria-describedby", `f-${name}-err`); else input.removeAttribute("aria-describedby");
   }
-  function validate() {
-    const name = form.elements.name.value.trim();
-    const contact = form.elements.contact.value.trim();
-    let ok = true;
-    if (name.length < 2) { setErr("name", T.errName); ok = false; } else setErr("name");
-    if (!contact) { setErr("contact", T.errContact); ok = false; }
-    else if (!(emailRe.test(contact) || tgRe.test(contact) || phoneRe.test(contact))) { setErr("contact", T.errTypo); ok = false; }
-    else setErr("contact");
-    return ok;
+  function checkName() {
+    const v = form.elements.name.value.trim();
+    if (v.length < 2) { setErr("name", T.errName); return false; }
+    setErr("name"); return true;
   }
-  form.elements.name.addEventListener("blur", () => form.elements.name.value && validate());
-  form.elements.contact.addEventListener("blur", () => form.elements.contact.value && validate());
+  function checkContact() {
+    const v = form.elements.contact.value.trim();
+    if (!v) { setErr("contact", T.errContact); return false; }
+    if (!(emailRe.test(v) || tgRe.test(v) || phoneRe.test(v))) { setErr("contact", T.errTypo); return false; }
+    setErr("contact"); return true;
+  }
+  function validate() { const a = checkName(), b = checkContact(); return a && b; }
+  // each field is checked on its own, and only after something was typed into it; typing clears its error
+  form.elements.name.addEventListener("blur", () => form.elements.name.value && checkName());
+  form.elements.contact.addEventListener("blur", () => form.elements.contact.value && checkContact());
+  for (const n of ["name", "contact"]) form.elements[n].addEventListener("input", () => setErr(n));
+
+  // after a successful send: a drawn check, a burst of warm sparks and a thank-you
+  function showSent(name) {
+    const box = document.createElement("div");
+    box.className = "sent";
+    box.setAttribute("role", "status");
+    const sparks = Array.from({ length: 18 }, (_, i) => {
+      const a = (i / 18) * Math.PI * 2, r = 70 + (i % 3) * 26;
+      return `<i style="--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px;--d:${(i % 4) * 40}ms"></i>`;
+    }).join("");
+    const safe = String(name).replace(/[<>&"]/g, "");
+    box.innerHTML = `<div class="sent__mark"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" pathLength="1"/><path d="M25 41l10 10 20-22" pathLength="1"/></svg><span class="sent__sparks" aria-hidden="true">${sparks}</span></div>
+      <h3 class="sent__title">${T.sentTitle}</h3><p class="sent__text">${T.sentText(safe)}</p>
+      <button class="btn btn--ghost sent__again" type="button">${T.again}</button>`;
+    form.classList.add("is-sent");
+    form.appendChild(box);
+    box.querySelector(".sent__again").addEventListener("click", () => { box.remove(); form.classList.remove("is-sent"); form.elements.name.focus(); });
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -285,8 +309,7 @@
       // fallback: straight to the inbox
       if (!sent) await viaFormSubmit();
       form.reset();
-      status.className = "form__status is-ok";
-      status.textContent = T.ok;
+      showSent(data.name);
     } catch (err) {
       status.className = "form__status is-err";
       status.innerHTML = T.fail(SITE.email);

@@ -43,7 +43,7 @@
           <li><span class="langs__item is-current" aria-current="true"><span>English</span><span class="mono">EN</span></span></li><li><a class="langs__item" href="ru/" hreflang="ru" lang="ru"><span>Русский</span><span class="mono">RU</span></a></li><li><span class="langs__item is-soon" lang="fr"><span>Français</span><span class="mono">soon</span></span></li><li><span class="langs__item is-soon" lang="es"><span>Español</span><span class="mono">soon</span></span></li>
         </ul>
       </div>
-      <a class="cta" href="#contact"><span class="cta__label">Start a project</span><svg class="cta__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a class="cta" href="#contact" aria-label="Start a project"><span class="cta__dot" aria-hidden="true"></span><span class="cta__win" aria-hidden="true"><span class="cta__track"><span>Start a project</span><span>Let's make a film</span><span>Start a project</span><span>Let's make a film</span></span></span></a>
     </nav>
   </div>
 </header>
@@ -265,7 +265,7 @@
       <div class="contact__intro">
         <h2 id="contact-title" class="sec-title">Tell me about the project</h2>
         <p>A couple of lines is enough. I reply within a day and suggest a time for a call.</p>
-        <p class="contact__alt">Or write me directly: <a class="link" id="mailLink" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a></p>
+        <div class="contact__alt"><span>Or write me directly:</span><div class="mailpill"><a class="mailpill__addr" id="mailLink" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a><button class="mailpill__copy" type="button" id="copyMail" data-copied="Copied" aria-label="Copy email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div></div>
       </div>
 
       <form class="form" id="briefForm" novalidate>
@@ -288,32 +288,21 @@
             <label class="chip"><input type="checkbox" name="services" value="Editing footage"><span>Editing your footage</span></label>
           </div>
         </fieldset>
-        <div class="field field--half">
-          <label for="f-budget">Budget</label>
-          <select id="f-budget" name="budget">
-            <option value="">Not sure yet</option>
-            <option>Under €300</option>
-            <option>€300–800</option>
-            <option>€800–2,000</option>
-            <option>Over €2,000</option>
-          </select>
-        </div>
-        <div class="field field--half">
-          <label for="f-when">Deadline</label>
-          <select id="f-when" name="deadline">
-            <option value="">No rush</option>
-            <option>Within a week</option>
-            <option>This month</option>
-            <option>In 1–3 months</option>
-          </select>
-        </div>
+        <fieldset class="field">
+          <legend>Budget</legend>
+          <div class="chips"><label class="chip chip--radio"><input type="radio" name="budget" value="" checked><span>Not sure yet</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="Under €300"><span>Under €300</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="€300–800"><span>€300–800</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="€800–2,000"><span>€800–2,000</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="Over €2,000"><span>Over €2,000</span></label></div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Deadline</legend>
+          <div class="chips"><label class="chip chip--radio"><input type="radio" name="deadline" value="" checked><span>No rush</span></label><label class="chip chip--radio"><input type="radio" name="deadline" value="Within a week"><span>Within a week</span></label><label class="chip chip--radio"><input type="radio" name="deadline" value="This month"><span>This month</span></label><label class="chip chip--radio"><input type="radio" name="deadline" value="In 1–3 months"><span>In 1–3 months</span></label></div>
+        </fieldset>
         <div class="field">
           <label for="f-msg">About the project</label>
           <textarea id="f-msg" name="message" rows="4" maxlength="2000" placeholder="What we're filming, for which platform, examples you like"></textarea>
         </div>
         <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="form__foot">
-          <button class="btn" type="submit" id="submitBtn"><span>Send the brief</span></button>
+          <button class="btn btn--send" type="submit" id="submitBtn"><span>Send the brief</span><i class="btn__circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>
           <p class="form__status" id="formStatus" role="status"></p>
         </div>
       </form>
