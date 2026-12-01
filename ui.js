@@ -66,6 +66,7 @@
   const links = [...nav.querySelectorAll("a")];
   let active = null;
   const moveTo = (a) => {
+    if (!frame) return;
     if (!a) { nav.classList.remove("has-frame"); return; }
     frame.style.width = a.offsetWidth + "px";
     frame.style.transform = `translateX(${a.offsetLeft}px)`;
@@ -88,4 +89,36 @@
   addEventListener("scroll", spy, { passive: true });
   addEventListener("resize", () => moveTo(active));
   spy();
+})();
+
+/* Language menu: opens on hover (mouse) or click/keyboard */
+(() => {
+  const box = document.getElementById("langs");
+  if (!box) return;
+  const btn = box.querySelector(".langs__btn");
+  let t = 0;
+  const set = (v) => { box.classList.toggle("is-open", v); btn.setAttribute("aria-expanded", String(v)); };
+  btn.addEventListener("click", () => set(!box.classList.contains("is-open")));
+  box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearTimeout(t); set(true); } });
+  box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") t = setTimeout(() => set(false), 180); });
+  document.addEventListener("click", (e) => { if (!box.contains(e.target)) set(false); });
+  box.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
+})();
+
+/* Start a project: the button leans toward the cursor and the fill starts where the cursor came in */
+(() => {
+  const cta = document.querySelector(".cta");
+  if (!cta || !matchMedia("(hover: hover)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const label = cta.querySelector(".cta__label");
+  const pos = (e) => { const r = cta.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }; };
+  cta.addEventListener("pointerenter", (e) => { const p = pos(e); cta.style.setProperty("--mx", p.x + "px"); cta.style.setProperty("--my", p.y + "px"); });
+  cta.addEventListener("pointermove", (e) => {
+    const p = pos(e), dx = p.x - p.w / 2, dy = p.y - p.h / 2;
+    cta.style.transform = `translate(${dx * 0.18}px, ${dy * 0.3}px)`;
+    label.style.transform = `translate(${dx * 0.06}px, ${dy * 0.1}px)`;
+  });
+  cta.addEventListener("pointerleave", (e) => {
+    const p = pos(e); cta.style.setProperty("--mx", p.x + "px"); cta.style.setProperty("--my", p.y + "px");
+    cta.style.transform = ""; label.style.transform = "";
+  });
 })();
