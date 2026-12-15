@@ -585,13 +585,24 @@
   document.addEventListener("keydown", function (e) {
     if (!$("lb").hidden) {
       if (e.key === "Escape") closeViewer();
-      else if (e.key === "ArrowLeft") show(state.idx - 1);
-      else if (e.key === "ArrowRight") show(state.idx + 1);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        var vid = $("lbStage").querySelector("video");
+        // on a video the arrows rewind/forward 5 s (Shift+arrow still moves to the next file)
+        if (vid && !e.shiftKey && vid.readyState > 0) {
+          e.preventDefault();
+          vid.currentTime = Math.max(0, Math.min(vid.duration || 0, vid.currentTime + (e.key === "ArrowLeft" ? -5 : 5)));
+        } else show(state.idx + (e.key === "ArrowLeft" ? -1 : 1));
+      }
+      else if (e.key === " " && $("lbStage").querySelector("video")) { e.preventDefault(); var vv = $("lbStage").querySelector("video"); if (vv.paused) vv.play(); else vv.pause(); }
       else if (e.key.toLowerCase() === "f" || e.key === "ф") $("lbFav").click();
     } else if (!$("drawer").hidden && e.key === "Escape") closeDrawer();
   });
   var sx = null, sy = 0;
-  $("lbStage").addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $("lbStage").addEventListener("touchstart", function (e) {
+    // dragging a video's timeline is not a swipe to the next file
+    if (e.target.closest && e.target.closest("video, .vid")) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
   $("lbStage").addEventListener("touchend", function (e) {
     if (sx == null) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
