@@ -8,6 +8,9 @@
   var PAGE = 200;
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
+  // per-link settings: w=1 watermark over everything, nd=1 no downloads (until the client pays)
+  var WM = params.get("w") === "1";
+  var ND = params.get("nd") === "1";
   var raw = (params.get("d") || "").trim();
 
   var state = {
@@ -204,9 +207,9 @@
     $("gTitle").textContent = state.title;
     $("gTitle").classList.add("is-in");
     $("gKicker").textContent = params.get("k") || "Галерея · " + date(res.meta.created);
-    $("diskBtn").href = res.meta.public_url || state.key;
+    if ($("diskBtn")) $("diskBtn").href = res.meta.public_url || state.key;
     $("gallery").hidden = false;
-    $("zipTop").hidden = false;
+    if ($("zipTop")) $("zipTop").hidden = false;
   }
 
   function renderTabs() {
@@ -239,6 +242,7 @@
     if (size) rows.push(["Объём", (hasDirs ? "от " : "") + bytes(size)]);
     rows.push(["Обновлено", date(res.meta.modified)]);
     $("gMeta").innerHTML = rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
+    if (ND) return;
     $("zipBtn").querySelector("span").textContent = state.path === "/" ? "Скачать всё" : "Скачать папку";
     $("zipSize").textContent = size && !hasDirs ? "ZIP · " + bytes(size) : "ZIP";
   }
@@ -409,20 +413,19 @@
     stage.innerHTML = '<span class="lb__spin"></span>';
     $("lbName").textContent = it.name;
     $("lbCount").textContent = (state.idx + 1) + " / " + n;
-    $("lbSize").textContent = bytes(it.size);
+    if (!ND) $("lbSize").textContent = bytes(it.size);
     $("lbFav").setAttribute("aria-pressed", state.favs.has(it.path));
     $("lbFav").querySelector("span").textContent = state.favs.has(it.path) ? "В избранном" : "В избранное";
     $("lbPrev").hidden = $("lbNext").hidden = n < 2;
 
-    $("lbYa").hidden = it.media_type !== "video";
-    $("lbYa").href = yaUrl(it.path);
+    if (!ND) { $("lbYa").hidden = it.media_type !== "video"; $("lbYa").href = yaUrl(it.path); }
 
     if (it.media_type === "video") {
       showVideo(stage, it);
     } else if (it.preview) {
       var img = new Image();
       img.alt = it.name; img.decoding = "async";
-      img.onload = function () { if (state.files[state.idx] === it) { stage.innerHTML = ""; stage.appendChild(img); } };
+      img.onload = function () { if (state.files[state.idx] === it) { stage.innerHTML = ""; stage.appendChild(wmWrap(img)); } };
       img.onerror = function () { stage.innerHTML = '<div class="lb__note"><p>Превью нет. Файл можно скачать.</p></div>'; };
       img.src = previewAt(it.preview, "XXXL");
     } else {
@@ -468,7 +471,7 @@
         v.addEventListener("playing", function () {
           if (!v.videoWidth) return fail();
           ok = true; clearTimeout(timer);
-          stage.innerHTML = ""; stage.appendChild(v);
+          stage.innerHTML = ""; stage.appendChild(wmWrap(v, true));
           v.style.cssText = "";
           watchStalls(stage, v, it);
         }, { once: true });
@@ -484,7 +487,7 @@
     v.addEventListener("waiting", function () {
       clearTimeout(t);
       t = setTimeout(function () {
-        if (shown || !stage.contains(v)) return; shown = true;
+        if (ND || shown || !stage.contains(v)) return; shown = true;
         var bar = el("div", "vid__stall");
         bar.innerHTML = '<span>Тяжёлый файл, подгружается медленно.</span><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">Плавнее в плеере Яндекса ↗</a>';
         stage.appendChild(bar);
@@ -497,6 +500,11 @@
     var s = box.querySelector(".lb__spin"); if (s) s.remove();
     var p = box.querySelector(".vid__play"); if (p) p.remove();
     var note = el("div", "vid__note");
+    if (ND) {
+      note.innerHTML = '<p>Это видео откроется после оплаты.<br>Напишите мне — пришлю полную версию.</p>' +
+        '<div class="g__actions"><a class="pill pill--light" href="mailto:vonavilya@gmail.com?subject=' + encodeURIComponent(state.title) + '">Написать</a></div>';
+      box.appendChild(note); return;
+    }
     note.innerHTML = '<p>Это исходник с камеры — браузер его не покажет.<br>Посмотрите в плеере Яндекс Диска или скачайте файл.</p>' +
       '<div class="g__actions"><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">Смотреть на Яндекс Диске ↗</a>' +
       '<button class="pill pill--dark" type="button">Скачать · ' + bytes(it.size) + '</button></div>';
@@ -504,13 +512,31 @@
     box.appendChild(note);
   }
 
+  function wmWrap(node, video) {
+    var b = el("span", "wmbox" + (video ? " wmbox--video" : ""));
+    b.appendChild(node);
+    if (ND) { node.addEventListener("contextmenu", function (e) { e.preventDefault(); }); node.draggable = false; if (video) node.setAttribute("controlsList", "nodownload"); }
+    return b;
+  }
+  function applyModes() {
+    document.body.classList.toggle("is-wm", WM);
+    document.body.classList.toggle("is-nd", ND);
+    if (!ND) return;
+    ["zipTop", "zipBtn", "diskBtn", "lbDl", "lbYa"].forEach(function (id) { $(id).remove(); });
+    $("gLocked").hidden = false;
+    $("lockMail").href = "mailto:vonavilya@gmail.com?subject=" + encodeURIComponent("Оплата: " + (params.get("t") || "галерея"));
+    document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest(".tile, .cover, .lb__stage")) e.preventDefault(); });
+    document.addEventListener("dragstart", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
+  }
+
   /* ---------- maker (no ?d=) ---------- */
   function maker() {
     $("maker").hidden = false;
-    $("zipTop").hidden = true;
+    if ($("zipTop")) $("zipTop").hidden = true;
     var base = location.origin + location.pathname;
     $("makerForm").addEventListener("submit", function (e) { e.preventDefault(); build(); });
     ["mLink", "mTitle", "mKicker", "mCover"].forEach(function (id) { $(id).addEventListener("input", debounce(build, 450)); });
+    ["mWm", "mNd"].forEach(function (id) { $(id).addEventListener("change", build); });
     $("mCopy").onclick = function () { copy($("mUrl").href).then(function () { toast("Ссылка скопирована"); }); };
 
     function build() {
@@ -524,6 +550,8 @@
         if ($("mTitle").value.trim()) o.t = $("mTitle").value.trim();
         if ($("mKicker").value.trim()) o.k = $("mKicker").value.trim();
         if ($("mCover").value.trim()) o.c = $("mCover").value.trim();
+        if ($("mWm").checked) o.w = 1;
+        if ($("mNd").checked) o.nd = 1;
         var url = base + "?" + q(o);
         $("mUrl").href = url; $("mUrl").textContent = url; $("mOpen").href = url;
         if (!$("mTitle").value.trim()) $("mTitle").placeholder = j.name;
@@ -543,9 +571,12 @@
     $("lbFav").setAttribute("aria-pressed", on);
     $("lbFav").querySelector("span").textContent = on ? "В избранном" : "В избранное";
   };
-  bindDownload($("lbDl"), function () { return state.files[state.idx].path; });
-  bindDownload($("zipBtn"), function () { return state.path; }, "Архив собирается — скачивание начнётся само");
-  bindDownload($("zipTop"), function () { return "/"; }, "Архив собирается — скачивание начнётся само");
+  applyModes();
+  if (!ND) {
+    bindDownload($("lbDl"), function () { return state.files[state.idx].path; });
+    bindDownload($("zipBtn"), function () { return state.path; }, "Архив собирается — скачивание начнётся само");
+    bindDownload($("zipTop"), function () { return "/"; }, "Архив собирается — скачивание начнётся само");
+  }
   $("favBtn").onclick = openDrawer;
   $("drawerClose").onclick = closeDrawer;
   $("drawer").addEventListener("click", function (e) { if (e.target === $("drawer")) closeDrawer(); });

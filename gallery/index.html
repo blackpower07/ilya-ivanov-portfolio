@@ -41,6 +41,10 @@
           <a class="btn" id="diskBtn" href="#" target="_blank" rel="noreferrer">Открыть на Диске</a>
         </div>
       </div>
+      <div class="locked" id="gLocked" hidden>
+        <p><b>Это превью.</b> Полные файлы без знаков откроются после оплаты. Отметьте сердцем кадры, которые нравятся, — и отправьте мне список.</p>
+        <a class="btn btn--ink" id="lockMail" href="#">Написать Илье</a>
+      </div>
       <nav class="tabs" id="tabs" aria-label="Папки" hidden></nav>
     </div>
     <div class="wrap">
@@ -75,6 +79,11 @@
           <span class="mono">Обложка — имя файла (необязательно, иначе первое фото)</span>
           <input id="mCover" type="text" placeholder="DSCF9558.JPG">
         </label>
+        <div class="checks">
+          <label class="check"><input id="mWm" type="checkbox"><span class="check__box" aria-hidden="true"></span><span><b>Водяной знак</b><small>«ILYA IVANOV · PREVIEW» поверх всех фото и видео</small></span></label>
+          <label class="check"><input id="mNd" type="checkbox"><span class="check__box" aria-hidden="true"></span><span><b>Без скачивания</b><small>Клиент смотрит и отмечает избранное, кнопок «Скачать» нет</small></span></label>
+        </div>
+        <p class="maker__hint">До оплаты кладите в папку копии со знаком, сделанные скриптом <span class="mono">make-proofs</span>: тогда оригиналы вообще не попадают в открытый доступ. После оплаты — новая ссылка на папку с оригиналами, без галочек.</p>
         <div class="maker__out" id="mOut" hidden>
           <span class="mono">Ссылка для клиента</span>
           <a id="mUrl" href="#" target="_blank" rel="noopener"></a>

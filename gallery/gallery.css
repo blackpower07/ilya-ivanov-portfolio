@@ -248,3 +248,32 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .lb__stage { position: relative; }
 .vid__stall { position: absolute; left: 50%; bottom: calc(var(--gutter) + 56px); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px; background: rgba(13,12,11,.82); backdrop-filter: blur(10px); color: var(--paper); font-size: 14px; white-space: nowrap; animation: rise .5s var(--ease); }
 @media (max-width: 720px) { .vid__stall { flex-direction: column; border-radius: 16px; padding: 12px; white-space: normal; text-align: center; } }
+
+/* ---------- Per-link modes: watermark (w=1), no downloads (nd=1) ---------- */
+:root { --wm: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27920%27%20height%3D%27220%27%3E%3Cg%20font-family%3D%27Helvetica%20Neue%2CHelvetica%2CArial%2Csans-serif%27%20font-weight%3D%27700%27%20font-size%3D%2726%27%20letter-spacing%3D%273%27%20fill%3D%27white%27%20fill-opacity%3D%27.42%27%20stroke%3D%27black%27%20stroke-opacity%3D%27.10%27%20stroke-width%3D%271%27%3E%3Ctext%20x%3D%2720%27%20y%3D%2770%27%3EILYA%20IVANOV%20%C2%B7%20PREVIEW%3C/text%3E%3Ctext%20x%3D%27480%27%20y%3D%2770%27%3EILYA%20IVANOV%20%C2%B7%20PREVIEW%3C/text%3E%3Ctext%20x%3D%27250%27%20y%3D%27180%27%3EILYA%20IVANOV%20%C2%B7%20PREVIEW%3C/text%3E%3Ctext%20x%3D%27710%27%20y%3D%27180%27%3EILYA%20IVANOV%20%C2%B7%20PREVIEW%3C/text%3E%3Ctext%20x%3D%27-210%27%20y%3D%27180%27%3EILYA%20IVANOV%20%C2%B7%20PREVIEW%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.wmbox { position: relative; display: inline-block; max-width: 100%; max-height: 100%; line-height: 0; }
+.wmbox--video { display: block; width: 100%; height: 100%; }
+.lb__stage .wmbox img { max-height: calc(100vh - 68px - var(--gutter)); }
+.is-wm .tile__open::after, .is-wm .cover button::after, .is-wm .wmbox::after {
+  content: ""; position: absolute; inset: -60%; z-index: 1; pointer-events: none;
+  background: var(--wm) 0 0 / 920px 220px repeat; transform: rotate(-24deg);
+}
+.is-wm .tile__open::after { background-size: 560px 134px; }
+.is-wm .wmbox { overflow: hidden; }
+.cover button { position: relative; }
+.is-nd img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.locked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; padding: 18px 20px; border: 1px solid var(--ink); }
+.locked p { max-width: 62ch; font-size: 16px; }
+.locked .btn { height: 46px; font-size: 15px; }
+
+.checks { display: grid; gap: 10px; }
+.check { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start; cursor: pointer; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.check input { position: absolute; opacity: 0; pointer-events: none; }
+.check__box { width: 26px; height: 26px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; transition: background .2s; }
+.check__box::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); transform: scale(0); transition: transform .3s var(--ease); }
+.check input:checked + .check__box { background: var(--ink); }
+.check input:checked + .check__box::after { transform: scale(1); }
+.check input:focus-visible + .check__box { outline: 2px solid var(--ink); outline-offset: 3px; }
+.check b { display: block; font-weight: 500; font-size: 19px; letter-spacing: -0.02em; }
+.check small { display: block; color: var(--mute); font-size: 14px; }
+.maker__hint { color: var(--mute); font-size: 15px; max-width: 62ch; }
