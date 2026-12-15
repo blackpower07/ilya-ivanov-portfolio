@@ -8,6 +8,8 @@
   var PAGE = 200;
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
+  var L = I18N.t;
+  I18N.apply();
   // per-link settings: w=1 watermark over everything, nd=1 no downloads (until the client pays)
   var WM = params.get("w") === "1";
   var ND = params.get("nd") === "1";
@@ -41,12 +43,13 @@
   }
   function bytes(n) {
     if (!n && n !== 0) return "";
-    var u = ["Б", "КБ", "МБ", "ГБ", "ТБ"], i = 0;
+    var u = L("units"), i = 0;
     while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
-    return (i >= 2 ? n.toFixed(n < 10 ? 1 : 0) : Math.round(n)).toString().replace(".", ",") + " " + u[i];
+    var v = (i >= 2 ? n.toFixed(n < 10 ? 1 : 0) : Math.round(n)).toString();
+    return (I18N.lang === "en" ? v : v.replace(".", ",")) + " " + u[i];
   }
   function date(s) {
-    try { return new Date(s).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }).replace(" г.", ""); }
+    try { return new Date(s).toLocaleDateString(L("locale"), { day: "numeric", month: "long", year: "numeric" }).replace(" г.", ""); }
     catch (e) { return ""; }
   }
   function plural(n, a, b, c) {
@@ -96,9 +99,9 @@
       e.preventDefault();
       node.classList.add("is-busy");
       downloadHref(pathFn()).then(function (h) {
-        go(h); toast(label || "Скачивание началось");
+        go(h); toast(label || L("dlStarted"));
       }).catch(function (err) {
-        toast("Не получилось — откройте на Диске");
+        toast(L("dlFailed"));
         console.warn(err);
       }).finally(function () { setTimeout(function () { node.classList.remove("is-busy"); }, 800); });
     });
@@ -132,7 +135,7 @@
   }
   function favText() {
     var names = Array.from(state.favs).map(function (p) { return p.replace(/^\//, ""); }).sort();
-    return "Избранное — " + state.title + " (" + names.length + ")\n\n" + names.join("\n") + "\n\n" + location.href;
+    return L("favSubject") + " — " + state.title + " (" + names.length + ")\n\n" + names.join("\n") + "\n\n" + location.href;
   }
   function openDrawer() {
     var list = $("favList"); list.innerHTML = "";
@@ -141,14 +144,14 @@
       var li = el("li");
       li.innerHTML = (m.preview ? '<img alt="" src="' + esc(previewAt(m.preview, "S")) + '">' : '<span class="sk" style="width:64px;height:48px"></span>') +
         '<span class="mono">' + esc(p.replace(/^\//, "")) + '</span>' +
-        '<button type="button" aria-label="Убрать"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+        '<button type="button" aria-label="' + L("remove") + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
       li.querySelector("button").onclick = function () {
         toggleFav({ path: p, name: m.name }); li.remove();
         if (!state.favs.size) closeDrawer();
       };
       list.appendChild(li);
     });
-    $("favMail").href = "mailto:vonavilya@gmail.com?subject=" + encodeURIComponent("Избранное: " + state.title) + "&body=" + encodeURIComponent(favText());
+    $("favMail").href = "mailto:vonavilya@gmail.com?subject=" + encodeURIComponent(L("favSubject") + ": " + state.title) + "&body=" + encodeURIComponent(favText());
     $("drawer").hidden = false; document.body.classList.add("is-locked");
   }
   function closeDrawer() { $("drawer").hidden = true; document.body.classList.remove("is-locked"); }
@@ -193,8 +196,8 @@
       $("more").hidden = true;
     }).catch(function (err) {
       console.warn(err);
-      if (err.status === 404) showError("Папка не найдена: возможно, доступ по ссылке закрыли. Напишите мне — пришлю новую.");
-      else if (err.status === 429) showError("Яндекс Диск просит подождать минуту. Обновите страницу чуть позже.");
+      if (err.status === 404) showError(L("errNotFound"));
+      else if (err.status === 429) showError(L("err429"));
       else showError();
     });
   }
@@ -202,11 +205,11 @@
   function initRoot(res) {
     state.root = res.meta;
     state.rootDirs = res.items.filter(function (it) { return it.type === "dir"; });
-    state.title = params.get("t") || res.meta.name || "Галерея";
-    document.title = state.title + " — Илья Иванов";
+    state.title = params.get("t") || res.meta.name || L("gallery");
+    document.title = state.title + " · " + L("name");
     $("gTitle").textContent = state.title;
     $("gTitle").classList.add("is-in");
-    $("gKicker").textContent = params.get("k") || "Галерея · " + date(res.meta.created);
+    $("gKicker").textContent = params.get("k") || L("gallery") + " · " + date(res.meta.created);
     if ($("diskBtn")) $("diskBtn").href = res.meta.public_url || state.key;
     $("gallery").hidden = false;
     if ($("zipTop")) $("zipTop").hidden = false;
@@ -216,7 +219,7 @@
     var tabs = $("tabs");
     if (!state.rootDirs.length) { tabs.hidden = true; return; }
     tabs.hidden = false; tabs.innerHTML = "";
-    var list = [{ path: "/", name: "Все" }].concat(state.rootDirs);
+    var list = [{ path: "/", name: L("all") }].concat(state.rootDirs);
     var cur = "/" + (state.path.split("/")[1] || "");
     list.forEach(function (d) {
       var b = el("button"); b.type = "button";
@@ -235,15 +238,15 @@
     var size = state.files.reduce(function (s, f) { return s + (f.size || 0); }, 0);
     var hasDirs = state.items.some(function (it) { return it.type === "dir"; });
     var rows = [];
-    if (state.path !== "/") rows.push(["Папка", res.meta.name]);
-    if (photos) rows.push(["Фото", photos]);
-    if (videos) rows.push(["Видео", videos]);
-    if (others) rows.push(["Файлы", others]);
-    if (size) rows.push(["Объём", (hasDirs ? "от " : "") + bytes(size)]);
-    rows.push(["Обновлено", date(res.meta.modified)]);
+    if (state.path !== "/") rows.push([L("mFolder"), res.meta.name]);
+    if (photos) rows.push([L("mPhotos"), photos]);
+    if (videos) rows.push([L("mVideos"), videos]);
+    if (others) rows.push([L("mFiles"), others]);
+    if (size) rows.push([L("mSize"), (hasDirs ? L("sizeFrom") : "") + bytes(size)]);
+    rows.push([L("mUpdated"), date(res.meta.modified)]);
     $("gMeta").innerHTML = rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     if (ND) return;
-    $("zipBtn").querySelector("span").textContent = state.path === "/" ? "Скачать всё" : "Скачать папку";
+    $("zipLabel").textContent = state.path === "/" ? L("dlAll") : L("dlFolder");
     $("zipSize").textContent = size && !hasDirs ? "ZIP · " + bytes(size) : "ZIP";
   }
 
@@ -282,10 +285,10 @@
     var media = it.preview
       ? '<img alt="' + esc(it.name) + '" loading="lazy" decoding="async" src="' + esc(previewAt(it.preview, "800x")) + '">'
       : '<span class="tile__ph mono">' + esc(ext) + '</span>';
-    var badge = it.media_type === "video" ? '<span class="tile__badge mono">' + PLAY + 'Видео</span>' : "";
-    t.innerHTML = '<button class="tile__open" type="button" aria-label="Открыть ' + esc(it.name) + '">' + media + badge +
+    var badge = it.media_type === "video" ? '<span class="tile__badge mono">' + PLAY + esc(L("video")) + '</span>' : "";
+    t.innerHTML = '<button class="tile__open" type="button" aria-label="' + esc(L("open") + " " + it.name) + '">' + media + badge +
       '<span class="tile__name mono">' + esc(it.name) + '</span></button>' +
-      '<button class="tile__fav" type="button" data-path="' + esc(it.path) + '" aria-pressed="' + state.favs.has(it.path) + '" aria-label="В избранное">' + HEART + '</button>';
+      '<button class="tile__fav" type="button" data-path="' + esc(it.path) + '" aria-pressed="' + state.favs.has(it.path) + '" aria-label="' + esc(L("addFav")) + '">' + HEART + '</button>';
     if (it.preview) t.querySelector(".tile__open").style.backgroundImage = 'url("' + previewAt(it.preview, "XXXS") + '")';
     var img = t.querySelector("img");
     if (img) {
@@ -301,7 +304,7 @@
   function renderGrid() {
     var grid = $("grid"); grid.innerHTML = "";
     state.tiles = [];
-    if (!state.items.length) { grid.innerHTML = '<p class="g__more mono">Здесь пока пусто</p>'; return; }
+    if (!state.items.length) { grid.innerHTML = '<p class="g__more mono">' + esc(L("empty")) + '</p>'; return; }
     state.items.forEach(function (it) {
       if (it.type === "dir" && state.path === "/") return; // root folders live in the tabs
       state.tiles.push(makeTile(it));
@@ -415,7 +418,7 @@
     $("lbCount").textContent = (state.idx + 1) + " / " + n;
     if (!ND) $("lbSize").textContent = bytes(it.size);
     $("lbFav").setAttribute("aria-pressed", state.favs.has(it.path));
-    $("lbFav").querySelector("span").textContent = state.favs.has(it.path) ? "В избранном" : "В избранное";
+    $("lbFav").querySelector("span").textContent = state.favs.has(it.path) ? L("inFav") : L("addFav");
     $("lbPrev").hidden = $("lbNext").hidden = n < 2;
 
     if (!ND) { $("lbYa").hidden = it.media_type !== "video"; $("lbYa").href = yaUrl(it.path); }
@@ -426,10 +429,10 @@
       var img = new Image();
       img.alt = it.name; img.decoding = "async";
       img.onload = function () { if (state.files[state.idx] === it) { stage.innerHTML = ""; stage.appendChild(wmWrap(img)); } };
-      img.onerror = function () { stage.innerHTML = '<div class="lb__note"><p>Превью нет. Файл можно скачать.</p></div>'; };
+      img.onerror = function () { stage.innerHTML = '<div class="lb__note"><p>' + L("noPreview") + '</p></div>'; };
       img.src = previewAt(it.preview, "XXXL");
     } else {
-      stage.innerHTML = '<div class="lb__note"><p class="mono">' + esc(it.name) + '</p><p>Для этого файла нет превью. Его можно скачать.</p></div>';
+      stage.innerHTML = '<div class="lb__note"><p class="mono">' + esc(it.name) + '</p><p>' + L("noPreviewFile") + '</p></div>';
     }
     // warm up the neighbours
     [1, -1].forEach(function (d) {
@@ -450,7 +453,7 @@
   function showVideo(stage, it) {
     var poster = it.preview ? previewAt(it.preview, "XXXL") : "";
     stage.innerHTML = '<div class="vid">' + (poster ? '<img alt="" src="' + esc(poster) + '">' : "") +
-      '<button class="vid__play" type="button" aria-label="Смотреть">' + PLAY + '</button></div>';
+      '<button class="vid__play" type="button" aria-label="' + esc(L("watch")) + '">' + PLAY + '</button></div>';
     var box = stage.querySelector(".vid");
     box.querySelector(".vid__play").onclick = function () {
       box.classList.add("is-trying");
@@ -489,7 +492,7 @@
       t = setTimeout(function () {
         if (ND || shown || !stage.contains(v)) return; shown = true;
         var bar = el("div", "vid__stall");
-        bar.innerHTML = '<span>Тяжёлый файл, подгружается медленно.</span><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">Плавнее в плеере Яндекса ↗</a>';
+        bar.innerHTML = '<span>' + L("stall") + '</span><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">' + L("stallBtn") + '</a>';
         stage.appendChild(bar);
       }, 2500);
     });
@@ -501,13 +504,13 @@
     var p = box.querySelector(".vid__play"); if (p) p.remove();
     var note = el("div", "vid__note");
     if (ND) {
-      note.innerHTML = '<p>Это видео откроется после оплаты.<br>Напишите мне — пришлю полную версию.</p>' +
-        '<div class="g__actions"><a class="pill pill--light" href="mailto:vonavilya@gmail.com?subject=' + encodeURIComponent(state.title) + '">Написать</a></div>';
+      note.innerHTML = '<p>' + L("ndVideo") + '</p>' +
+        '<div class="g__actions"><a class="pill pill--light" href="mailto:vonavilya@gmail.com?subject=' + encodeURIComponent(state.title) + '">' + L("write") + '</a></div>';
       box.appendChild(note); return;
     }
-    note.innerHTML = '<p>Это исходник с камеры — браузер его не покажет.<br>Посмотрите в плеере Яндекс Диска или скачайте файл.</p>' +
-      '<div class="g__actions"><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">Смотреть на Яндекс Диске ↗</a>' +
-      '<button class="pill pill--dark" type="button">Скачать · ' + bytes(it.size) + '</button></div>';
+    note.innerHTML = '<p>' + L("rawVideo") + '</p>' +
+      '<div class="g__actions"><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">' + L("watchOnYa") + '</a>' +
+      '<button class="pill pill--dark" type="button">' + L("download") + ' · ' + bytes(it.size) + '</button></div>';
     note.querySelector("button").onclick = function () { $("lbDl").click(); };
     box.appendChild(note);
   }
@@ -524,7 +527,7 @@
     if (!ND) return;
     ["zipTop", "zipBtn", "diskBtn", "lbDl", "lbYa"].forEach(function (id) { $(id).remove(); });
     $("gLocked").hidden = false;
-    $("lockMail").href = "mailto:vonavilya@gmail.com?subject=" + encodeURIComponent("Оплата: " + (params.get("t") || "галерея"));
+    $("lockMail").href = "mailto:vonavilya@gmail.com?subject=" + encodeURIComponent(L("paySubject") + ": " + (params.get("t") || L("gallery")));
     document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest(".tile, .cover, .lb__stage")) e.preventDefault(); });
     document.addEventListener("dragstart", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
   }
@@ -536,27 +539,28 @@
     var base = location.origin + location.pathname;
     $("makerForm").addEventListener("submit", function (e) { e.preventDefault(); build(); });
     ["mLink", "mTitle", "mKicker", "mCover"].forEach(function (id) { $(id).addEventListener("input", debounce(build, 450)); });
-    ["mWm", "mNd"].forEach(function (id) { $(id).addEventListener("change", build); });
-    $("mCopy").onclick = function () { copy($("mUrl").href).then(function () { toast("Ссылка скопирована"); }); };
+    ["mWm", "mNd", "mLang"].forEach(function (id) { $(id).addEventListener("change", build); });
+    $("mCopy").onclick = function () { copy($("mUrl").href).then(function () { toast(L("linkCopied")); }); };
 
     function build() {
       var link = $("mLink").value.trim();
       $("mErr").hidden = true;
       if (!link) { $("mOut").hidden = true; return; }
-      if (!/yadi\.sk|disk\.yandex\./i.test(link)) { err("Это не похоже на ссылку Яндекс Диска"); return; }
+      if (!/yadi\.sk|disk\.yandex\./i.test(link)) { err(L("errNotYa")); return; }
       getJSON(API + "?" + q({ public_key: link, limit: 1, fields: "name,type" })).then(function (j) {
-        if (j.type !== "dir") { err("Это ссылка на файл, а нужна ссылка на папку"); return; }
+        if (j.type !== "dir") { err(L("errFile")); return; }
         var o = { d: shortId(link) };
         if ($("mTitle").value.trim()) o.t = $("mTitle").value.trim();
         if ($("mKicker").value.trim()) o.k = $("mKicker").value.trim();
         if ($("mCover").value.trim()) o.c = $("mCover").value.trim();
         if ($("mWm").checked) o.w = 1;
         if ($("mNd").checked) o.nd = 1;
+        if ($("mLang").value) o.l = $("mLang").value;
         var url = base + "?" + q(o);
         $("mUrl").href = url; $("mUrl").textContent = url; $("mOpen").href = url;
         if (!$("mTitle").value.trim()) $("mTitle").placeholder = j.name;
         $("mOut").hidden = false;
-      }).catch(function () { err("Папка не открывается. Проверьте, что доступ по ссылке включён"); });
+      }).catch(function () { err(L("errClosed")); });
     }
     function err(t) { $("mOut").hidden = true; $("mErr").textContent = t; $("mErr").hidden = false; }
   }
@@ -569,18 +573,20 @@
   $("lbFav").onclick = function () {
     var on = toggleFav(state.files[state.idx]);
     $("lbFav").setAttribute("aria-pressed", on);
-    $("lbFav").querySelector("span").textContent = on ? "В избранном" : "В избранное";
+    $("lbFav").querySelector("span").textContent = on ? L("inFav") : L("addFav");
   };
+  $("langSel").value = I18N.lang;
+  $("langSel").addEventListener("change", function () { I18N.set(this.value); });
   applyModes();
   if (!ND) {
     bindDownload($("lbDl"), function () { return state.files[state.idx].path; });
-    bindDownload($("zipBtn"), function () { return state.path; }, "Архив собирается — скачивание начнётся само");
-    bindDownload($("zipTop"), function () { return "/"; }, "Архив собирается — скачивание начнётся само");
+    bindDownload($("zipBtn"), function () { return state.path; }, L("zipToast"));
+    bindDownload($("zipTop"), function () { return "/"; }, L("zipToast"));
   }
   $("favBtn").onclick = openDrawer;
   $("drawerClose").onclick = closeDrawer;
   $("drawer").addEventListener("click", function (e) { if (e.target === $("drawer")) closeDrawer(); });
-  $("favCopy").onclick = function () { copy(favText()).then(function () { toast("Список скопирован"); }); };
+  $("favCopy").onclick = function () { copy(favText()).then(function () { toast(L("listCopied")); }); };
 
   document.addEventListener("keydown", function (e) {
     if (!$("lb").hidden) {

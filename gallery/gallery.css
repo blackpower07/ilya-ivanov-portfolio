@@ -277,3 +277,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .check b { display: block; font-weight: 500; font-size: 19px; letter-spacing: -0.02em; }
 .check small { display: block; color: var(--mute); font-size: 14px; }
 .maker__hint { color: var(--mute); font-size: 15px; max-width: 62ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Language ---------- */
+.lang { position: relative; display: inline-flex; align-items: center; }
+.lang select { appearance: none; -webkit-appearance: none; height: 38px; padding: 0 30px 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 12px/1 var(--mono); letter-spacing: .06em; cursor: pointer; transition: border-color .25s; }
+.lang select:hover, .lang select:focus-visible { border-color: var(--ink); outline: none; }
+.lang svg { position: absolute; right: 12px; width: 10px; height: 8px; pointer-events: none; }
+.field select { appearance: none; -webkit-appearance: none; font: 400 22px/1.2 var(--sans); letter-spacing: -0.02em; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 10px 0; border-radius: 0; cursor: pointer; outline: none; }

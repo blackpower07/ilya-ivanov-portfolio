@@ -6,7 +6,7 @@
 <!-- Yandex Disk refuses previews and downloads that carry a Referer from another site -->
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<title>Галерея — Илья Иванов</title>
+<title>Gallery · Ilya Ivanov</title>
 <meta name="theme-color" content="#EFEBE3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23121110'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ECEAE5'/%3E%3Ccircle cx='16' cy='7.5' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='8.6' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='23.4' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,10 +18,11 @@
 
 <header class="top">
   <div class="wrap top__row">
-    <a class="mark" href="../" target="_blank" rel="noopener">Илья Иванов</a>
+    <a class="mark" href="../" target="_blank" rel="noopener" data-i="name">Илья Иванов</a>
     <div class="top__right">
-      <button class="pill" id="favBtn" type="button" hidden aria-label="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="favCount">0</span></button>
-      <a class="pill pill--ink" id="zipTop" href="#" hidden rel="noreferrer">Скачать всё</a>
+      <label class="lang"><span class="sr" data-i="langLabel">Язык</span><select id="langSel"><option value="ru">RU</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></label>
+      <button class="pill" id="favBtn" type="button" hidden data-ia="fav" aria-label="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="favCount">0</span></button>
+      <a class="pill pill--ink" id="zipTop" href="#" hidden rel="noreferrer" data-i="dlAll">Скачать всё</a>
     </div>
   </div>
 </header>
@@ -31,28 +32,28 @@
   <!-- Client view -->
   <section class="g" id="gallery" hidden>
     <div class="wrap">
-      <p class="mono g__kicker" id="gKicker">Галерея</p>
+      <p class="mono g__kicker" id="gKicker" data-i="gallery">Галерея</p>
       <h1 class="g__title" id="gTitle"></h1>
-      <figure class="cover" id="cover" hidden><button type="button" aria-label="Открыть обложку"><img alt=""></button></figure>
+      <figure class="cover" id="cover" hidden><button type="button" data-ia="openCover" aria-label="Открыть обложку"><img alt=""></button></figure>
       <div class="g__bar">
         <dl class="g__meta mono" id="gMeta"></dl>
         <div class="g__actions">
-          <a class="btn btn--ink" id="zipBtn" href="#" rel="noreferrer"><span>Скачать всё</span><span class="mono" id="zipSize"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
-          <a class="btn" id="diskBtn" href="#" target="_blank" rel="noreferrer">Открыть на Диске</a>
+          <a class="btn btn--ink" id="zipBtn" href="#" rel="noreferrer"><span id="zipLabel">Скачать всё</span><span class="mono" id="zipSize"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+          <a class="btn" id="diskBtn" href="#" target="_blank" rel="noreferrer" data-i="openDisk">Открыть на Диске</a>
         </div>
       </div>
       <div class="locked" id="gLocked" hidden>
-        <p><b>Это превью.</b> Полные файлы без знаков откроются после оплаты. Отметьте сердцем кадры, которые нравятся, — и отправьте мне список.</p>
-        <a class="btn btn--ink" id="lockMail" href="#">Написать Илье</a>
+        <p data-ih="locked"></p>
+        <a class="btn btn--ink" id="lockMail" href="#" data-i="writeIlya">Написать Илье</a>
       </div>
-      <nav class="tabs" id="tabs" aria-label="Папки" hidden></nav>
+      <nav class="tabs" id="tabs" data-ia="folders" aria-label="Папки" hidden></nav>
     </div>
     <div class="wrap">
       <div class="grid" id="grid" aria-live="polite"></div>
-      <p class="g__more mono" id="more" hidden>Загружаю…</p>
+      <p class="g__more mono" id="more" hidden data-i="loading">Загружаю…</p>
     </div>
     <footer class="foot wrap">
-      <p>Снято и отобрано вручную. Если что-то не скачивается — напишите мне, пришлю иначе.</p>
+      <p data-i="foot"></p>
       <p class="mono"><a class="link" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a></p>
     </footer>
   </section>
@@ -60,90 +61,95 @@
   <!-- Ilya's view: paste a Yandex link, get a client link -->
   <section class="maker" id="maker" hidden>
     <div class="wrap">
-      <p class="mono g__kicker">Для фотографа</p>
-      <h1 class="g__title">Ссылка<br>для клиента</h1>
+      <p class="mono g__kicker" data-i="mkKicker"></p>
+      <h1 class="g__title" data-ih="mkTitle"></h1>
       <form class="maker__form" id="makerForm" autocomplete="off">
         <label class="field">
-          <span class="mono">Публичная ссылка Яндекс Диска</span>
+          <span class="mono" data-i="fLink"></span>
           <input id="mLink" type="url" required placeholder="https://disk.yandex.ru/d/…">
         </label>
         <label class="field">
-          <span class="mono">Название (необязательно — иначе имя папки)</span>
-          <input id="mTitle" type="text" placeholder="Анна и Максим, Париж">
+          <span class="mono" data-i="fTitle"></span>
+          <input id="mTitle" type="text" data-ip="fTitlePh">
         </label>
         <label class="field">
-          <span class="mono">Подпись сверху (необязательно)</span>
-          <input id="mKicker" type="text" placeholder="Свадьба · октябрь 2025">
+          <span class="mono" data-i="fKicker"></span>
+          <input id="mKicker" type="text" data-ip="fKickerPh">
         </label>
         <label class="field">
-          <span class="mono">Обложка — имя файла (необязательно, иначе первое фото)</span>
+          <span class="mono" data-i="fCover"></span>
           <input id="mCover" type="text" placeholder="DSCF9558.JPG">
         </label>
+        <label class="field">
+          <span class="mono" data-i="fLang"></span>
+          <select id="mLang"><option value="" data-i="langAuto"></option><option value="ru">Русский</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
+        </label>
         <div class="checks">
-          <label class="check"><input id="mWm" type="checkbox"><span class="check__box" aria-hidden="true"></span><span><b>Водяной знак</b><small>«ILYA IVANOV · PREVIEW» поверх всех фото и видео</small></span></label>
-          <label class="check"><input id="mNd" type="checkbox"><span class="check__box" aria-hidden="true"></span><span><b>Без скачивания</b><small>Клиент смотрит и отмечает избранное, кнопок «Скачать» нет</small></span></label>
+          <label class="check"><input id="mWm" type="checkbox"><span class="check__box" aria-hidden="true"></span><span><b data-i="wm"></b><small data-i="wmSub"></small></span></label>
+          <label class="check"><input id="mNd" type="checkbox"><span class="check__box" aria-hidden="true"></span><span><b data-i="nd"></b><small data-i="ndSub"></small></span></label>
         </div>
-        <p class="maker__hint">До оплаты кладите в папку копии со знаком, сделанные скриптом <span class="mono">make-proofs</span>: тогда оригиналы вообще не попадают в открытый доступ. После оплаты — новая ссылка на папку с оригиналами, без галочек.</p>
+        <p class="maker__hint" data-ih="hint"></p>
         <div class="maker__out" id="mOut" hidden>
-          <span class="mono">Ссылка для клиента</span>
+          <span class="mono" data-i="outLabel"></span>
           <a id="mUrl" href="#" target="_blank" rel="noopener"></a>
           <div class="g__actions">
-            <button class="btn btn--ink" id="mCopy" type="button">Скопировать</button>
-            <a class="btn" id="mOpen" href="#" target="_blank" rel="noopener">Открыть</a>
+            <button class="btn btn--ink" id="mCopy" type="button" data-i="copy"></button>
+            <a class="btn" id="mOpen" href="#" target="_blank" rel="noopener" data-i="open"></a>
           </div>
         </div>
         <p class="maker__err mono" id="mErr" hidden></p>
       </form>
       <ol class="steps">
-        <li><span class="mono">01</span><p>Загрузите фото в папку на Яндекс Диске.</p></li>
-        <li><span class="mono">02</span><p>«Поделиться» → «Скопировать ссылку».</p></li>
-        <li><span class="mono">03</span><p>Вставьте её сюда и отправьте клиенту то, что получилось.</p></li>
+        <li><span class="mono">01</span><p data-i="step1"></p></li>
+        <li><span class="mono">02</span><p data-i="step2"></p></li>
+        <li><span class="mono">03</span><p data-i="step3"></p></li>
       </ol>
     </div>
   </section>
 
   <section class="empty wrap" id="error" hidden>
-    <h1 class="g__title">Галерея<br>не открылась</h1>
-    <p id="errText">Ссылка устарела или папка закрыта. Напишите мне — пришлю новую.</p>
+    <h1 class="g__title" data-ih="errTitle"></h1>
+    <p id="errText" data-i="errText"></p>
     <p class="mono"><a class="link" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a></p>
   </section>
 </main>
 
 <!-- Viewer -->
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Просмотр">
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" data-ia="view" aria-label="Просмотр">
   <div class="lb__top wrap">
     <span class="mono" id="lbName"></span>
     <span class="mono lb__count" id="lbCount"></span>
     <div class="lb__tools">
-      <button class="pill pill--dark" id="lbFav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>В избранное</span></button>
-      <a class="pill pill--dark" id="lbYa" href="#" target="_blank" rel="noreferrer" hidden>В плеере Яндекса ↗</a>
-      <a class="pill pill--light" id="lbDl" href="#" rel="noreferrer">Скачать <span class="mono" id="lbSize"></span></a>
-      <button class="lb__x" id="lbClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="pill pill--dark" id="lbFav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-i="addFav">В избранное</span></button>
+      <a class="pill pill--dark" id="lbYa" href="#" target="_blank" rel="noreferrer" hidden data-i="yaPlayer">В плеере Яндекса ↗</a>
+      <a class="pill pill--light" id="lbDl" href="#" rel="noreferrer"><span data-i="download">Скачать</span> <span class="mono" id="lbSize"></span></a>
+      <button class="lb__x" id="lbClose" type="button" data-ia="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
   <div class="lb__stage" id="lbStage"></div>
-  <button class="lb__nav lb__nav--prev" id="lbPrev" type="button" aria-label="Предыдущее"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Следующее"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" type="button" data-ia="prev" aria-label="Предыдущее"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb__nav lb__nav--next" id="lbNext" type="button" data-ia="next" aria-label="Следующее"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
 <!-- Favourites drawer -->
 <div class="drawer" id="drawer" hidden>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="drawer__head">
-      <h2 id="drawerTitle">Избранное</h2>
-      <button class="lb__x" id="drawerClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 id="drawerTitle" data-i="fav">Избранное</h2>
+      <button class="lb__x" id="drawerClose" type="button" data-ia="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <p class="drawer__note">Отметьте кадры сердцем и отправьте мне список — например, для ретуши или печати.</p>
+    <p class="drawer__note" data-i="favNote"></p>
     <ul class="drawer__list" id="favList"></ul>
     <div class="drawer__foot">
-      <button class="btn btn--ink" id="favCopy" type="button">Скопировать список</button>
-      <a class="btn" id="favMail" href="#">Отправить письмом</a>
+      <button class="btn btn--ink" id="favCopy" type="button" data-i="copyList"></button>
+      <a class="btn" id="favMail" href="#" data-i="sendMail"></a>
     </div>
   </div>
 </div>
 
 <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
+<script src="i18n.js"></script>
 <script src="gallery.js"></script>
 </body>
 </html>
