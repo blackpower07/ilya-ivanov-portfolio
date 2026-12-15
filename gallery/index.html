@@ -33,6 +33,7 @@
     <div class="wrap">
       <p class="mono g__kicker" id="gKicker">Галерея</p>
       <h1 class="g__title" id="gTitle"></h1>
+      <figure class="cover" id="cover" hidden><button type="button" aria-label="Открыть обложку"><img alt=""></button></figure>
       <div class="g__bar">
         <dl class="g__meta mono" id="gMeta"></dl>
         <div class="g__actions">
@@ -43,7 +44,7 @@
       <nav class="tabs" id="tabs" aria-label="Папки" hidden></nav>
     </div>
     <div class="wrap">
-      <ul class="grid" id="grid" aria-live="polite"></ul>
+      <div class="grid" id="grid" aria-live="polite"></div>
       <p class="g__more mono" id="more" hidden>Загружаю…</p>
     </div>
     <footer class="foot wrap">
@@ -69,6 +70,10 @@
         <label class="field">
           <span class="mono">Подпись сверху (необязательно)</span>
           <input id="mKicker" type="text" placeholder="Свадьба · октябрь 2025">
+        </label>
+        <label class="field">
+          <span class="mono">Обложка — имя файла (необязательно, иначе первое фото)</span>
+          <input id="mCover" type="text" placeholder="DSCF9558.JPG">
         </label>
         <div class="maker__out" id="mOut" hidden>
           <span class="mono">Ссылка для клиента</span>
@@ -102,6 +107,7 @@
     <span class="mono lb__count" id="lbCount"></span>
     <div class="lb__tools">
       <button class="pill pill--dark" id="lbFav" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>В избранное</span></button>
+      <a class="pill pill--dark" id="lbYa" href="#" target="_blank" rel="noreferrer" hidden>В плеере Яндекса ↗</a>
       <a class="pill pill--light" id="lbDl" href="#" rel="noreferrer">Скачать <span class="mono" id="lbSize"></span></a>
       <button class="lb__x" id="lbClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>

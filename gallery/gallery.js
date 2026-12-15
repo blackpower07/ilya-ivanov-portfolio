@@ -154,7 +154,7 @@
   function fetchAll(path) {
     var items = [], meta = null;
     function page(offset) {
-      var o = { public_key: state.key, limit: PAGE, offset: offset, sort: "name", preview_size: "M", preview_crop: "false" };
+      var o = { public_key: state.key, limit: PAGE, offset: offset, sort: "name", preview_size: "M" };
       if (path !== "/") o.path = path;
       return getJSON(API + "?" + q(o)).then(function (j) {
         meta = meta || j;
@@ -176,16 +176,16 @@
     state.path = path;
     $("grid").innerHTML = "";
     $("more").hidden = false;
-    for (var i = 0; i < 9; i++) {
-      var s = el("li", "tile is-in"); s.innerHTML = '<div class="sk" style="aspect-ratio:' + (i % 3 ? "3/2" : "2/3") + '"></div>';
-      $("grid").appendChild(s);
-    }
+    $("grid").innerHTML = '<div class="sk-rows">' + [2.2, 1.4, 1.8].map(function (f) {
+      return '<div class="sk-row">' + [f, 1.5, 0.67, 1.5].map(function (r) { return '<span class="sk" style="flex:' + r + '"></span>'; }).join("") + "</div>";
+    }).join("") + "</div>";
     return fetchAll(path).then(function (res) {
       if (!state.root) initRoot(res);
       state.items = res.items;
       state.files = res.items.filter(function (it) { return it.type === "file"; });
       renderTabs();
       renderMeta(res);
+      renderCover();
       renderGrid();
       $("more").hidden = true;
     }).catch(function (err) {
@@ -247,38 +247,144 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -6% 0px" }) : null;
 
+  /* Justified rows: every frame keeps its own proportions, each row fills the width exactly,
+     and every few rows one landscape frame gets a row of its own. Proportions come from
+     the 50px previews (about 1 KB each), so nothing waits for the real thumbnails. */
+  state.ratio = {};
+  state.tiles = [];
+
+  function probe(items) {
+    items.forEach(function (it) {
+      if (!it.preview || state.ratio[it.path]) return;
+      var im = new Image();
+      im.onload = function () {
+        if (im.naturalWidth && im.naturalHeight) { state.ratio[it.path] = im.naturalWidth / im.naturalHeight; scheduleLayout(); }
+      };
+      im.src = previewAt(it.preview, "XXXS");
+    });
+  }
+
+  function makeTile(it) {
+    var t = el("div", "tile");
+    t._item = it;
+    if (it.type === "dir") {
+      t.classList.add("tile--dir");
+      t.innerHTML = '<button class="tile__open tile__ph" type="button">' + FOLDER + '<span class="mono">' + esc(it.name) + '</span></button>';
+      t.querySelector("button").onclick = function () { history.replaceState(null, "", hashFor(it.path)); open(it.path); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      return t;
+    }
+    var fi = state.files.indexOf(it);
+    var ext = (it.name.split(".").pop() || "").toUpperCase();
+    var media = it.preview
+      ? '<img alt="' + esc(it.name) + '" loading="lazy" decoding="async" src="' + esc(previewAt(it.preview, "800x")) + '">'
+      : '<span class="tile__ph mono">' + esc(ext) + '</span>';
+    var badge = it.media_type === "video" ? '<span class="tile__badge mono">' + PLAY + 'Видео</span>' : "";
+    t.innerHTML = '<button class="tile__open" type="button" aria-label="Открыть ' + esc(it.name) + '">' + media + badge +
+      '<span class="tile__name mono">' + esc(it.name) + '</span></button>' +
+      '<button class="tile__fav" type="button" data-path="' + esc(it.path) + '" aria-pressed="' + state.favs.has(it.path) + '" aria-label="В избранное">' + HEART + '</button>';
+    if (it.preview) t.querySelector(".tile__open").style.backgroundImage = 'url("' + previewAt(it.preview, "XXXS") + '")';
+    var img = t.querySelector("img");
+    if (img) {
+      var done = function () { img.classList.add("is-loaded"); };
+      if (img.complete && img.naturalWidth) done(); else img.addEventListener("load", done);
+      img.addEventListener("error", function () { img.replaceWith(el("span", "tile__ph mono", esc(ext))); });
+    }
+    t.querySelector(".tile__open").onclick = function () { openViewer(fi); };
+    t.querySelector(".tile__fav").onclick = function () { toggleFav(it); };
+    return t;
+  }
+
   function renderGrid() {
     var grid = $("grid"); grid.innerHTML = "";
-    if (!state.items.length) { grid.innerHTML = '<li class="g__more mono" style="column-span:all">Здесь пока пусто</li>'; return; }
+    state.tiles = [];
+    if (!state.items.length) { grid.innerHTML = '<p class="g__more mono">Здесь пока пусто</p>'; return; }
     state.items.forEach(function (it) {
       if (it.type === "dir" && state.path === "/") return; // root folders live in the tabs
-      var li = el("li", "tile");
-      if (it.type === "dir") {
-        li.innerHTML = '<button class="tile__open tile__ph" type="button" style="aspect-ratio:3/2;cursor:pointer">' + FOLDER + '</button>' +
-          '<div class="tile__cap mono" style="opacity:1"><span>' + esc(it.name) + '</span><span>Папка</span></div>';
-        li.querySelector("button").onclick = function () { history.replaceState(null, "", hashFor(it.path)); open(it.path); window.scrollTo({ top: 0, behavior: "smooth" }); };
-      } else {
-        var fi = state.files.indexOf(it);
-        var ext = (it.name.split(".").pop() || "").toUpperCase();
-        var media = it.preview
-          ? '<img alt="' + esc(it.name) + '" loading="lazy" decoding="async" src="' + esc(previewAt(it.preview, "800x")) + '">'
-          : '<span class="tile__ph mono">' + esc(ext) + '</span>';
-        var badge = it.media_type === "video" ? '<span class="tile__badge mono">' + PLAY + 'Видео</span>' : "";
-        li.innerHTML = '<button class="tile__open" type="button" aria-label="Открыть ' + esc(it.name) + '">' + media + badge + '</button>' +
-          '<button class="tile__fav" type="button" data-path="' + esc(it.path) + '" aria-pressed="' + state.favs.has(it.path) + '" aria-label="В избранное">' + HEART + '</button>' +
-          '<div class="tile__cap mono"><span>' + esc(it.name) + '</span><span>' + bytes(it.size) + '</span></div>';
-        var img = li.querySelector("img");
-        if (img) {
-          var done = function () { img.classList.add("is-loaded"); };
-          if (img.complete && img.naturalWidth) done(); else img.addEventListener("load", done);
-          img.addEventListener("error", function () { img.replaceWith(el("span", "tile__ph mono", esc(ext))); });
-        }
-        li.querySelector(".tile__open").onclick = function () { openViewer(fi); };
-        li.querySelector(".tile__fav").onclick = function () { toggleFav(it); };
-      }
-      grid.appendChild(li);
-      if (io) io.observe(li); else li.classList.add("is-in");
+      state.tiles.push(makeTile(it));
     });
+    probe(state.files);
+    layout();
+    state.tiles.forEach(function (t) { if (io) io.observe(t); else t.classList.add("is-in"); });
+  }
+
+  var layoutT, lastW = 0;
+  function scheduleLayout() { clearTimeout(layoutT); layoutT = setTimeout(layout, 60); }
+
+  function layout() {
+    var grid = $("grid"), tiles = state.tiles;
+    if (!tiles.length) return;
+    var W = grid.clientWidth; lastW = W;
+    var gap = W < 720 ? 6 : 12;
+    var baseTarget = W < 520 ? 150 : W < 900 ? 220 : W < 1300 ? 290 : 340;
+    var maxFeature = Math.min(window.innerHeight * 0.82, W * 0.62);
+    var ratioOf = function (t) { return t._item.type === "dir" ? 1.5 : state.ratio[t._item.path] || 1.5; };
+    var rows = [], i = 0, n = 0;
+
+    while (i < tiles.length) {
+      var r0 = ratioOf(tiles[i]);
+      // a frame of its own every fifth row, if that frame is landscape
+      if (n % 5 === 3 && r0 >= 1.3 && i < tiles.length - 1) {
+        var fh = Math.min(W / r0, maxFeature);
+        rows.push({ items: [tiles[i]], h: fh, feature: true });
+        i++; n++; continue;
+      }
+      // a little rhythm: rows alternate between taller and lower
+      var target = baseTarget * [1, 0.74, 1.12, 0.86][n % 4];
+      var row = [], sum = 0;
+      while (i < tiles.length) {
+        var r = ratioOf(tiles[i]);
+        var next = (sum + r) * target + gap * row.length;
+        if (row.length && next > W) {
+          // keep the last frame only if it gets the row closer to the target height
+          var hWith = (W - gap * row.length) / (sum + r), hWithout = (W - gap * (row.length - 1)) / sum;
+          if (Math.abs(hWith - target) < Math.abs(hWithout - target)) { row.push(tiles[i]); sum += r; i++; }
+          break;
+        }
+        row.push(tiles[i]); sum += r; i++;
+      }
+      var h = (W - gap * (row.length - 1)) / sum;
+      var last = i >= tiles.length;
+      if (last && h > target * 1.25) h = target * 1.1; // don't blow up a short last row
+      rows.push({ items: row, h: h });
+      n++;
+    }
+
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (rw) {
+      var d = el("div", "grow" + (rw.feature ? " grow--feature" : ""));
+      d.style.gap = gap + "px"; d.style.marginBottom = (rw.feature ? gap * 3 : gap) + "px";
+      if (rw.feature) d.style.marginTop = gap * 2 + "px";
+      rw.items.forEach(function (t) {
+        var w = ratioOf(t) * rw.h;
+        t.style.width = w + "px"; t.style.height = rw.h + "px";
+        if (rw.feature) { var fi = t.querySelector("img"); if (fi && t._item.preview && !fi.dataset.big) { fi.dataset.big = 1; fi.src = previewAt(t._item.preview, "XXXL"); } }
+        d.appendChild(t);
+      });
+      frag.appendChild(d);
+    });
+    grid.innerHTML = "";
+    grid.appendChild(frag);
+  }
+  window.addEventListener("resize", function () {
+    if (Math.abs($("grid").clientWidth - lastW) > 2) scheduleLayout();
+  });
+
+  /* cover: the first photo (or the first video frame) big under the title */
+  function renderCover() {
+    var c = $("cover");
+    var want = params.get("c");
+    var pick = (want && state.files.filter(function (f) { return f.preview && f.name === want; })[0]) ||
+               state.files.filter(function (f) { return f.preview && f.media_type === "image"; })[0] ||
+               state.files.filter(function (f) { return f.preview; })[0];
+    if (!pick || state.path !== "/") { c.hidden = true; return; }
+    c.hidden = false;
+    var img = c.querySelector("img");
+    c.querySelector("button").style.backgroundImage = 'url("' + previewAt(pick.preview, "XXXS") + '")';
+    img.classList.remove("is-loaded");
+    img.onload = function () { img.classList.add("is-loaded"); };
+    img.src = previewAt(pick.preview, "XXXL");
+    img.alt = pick.name;
+    c.querySelector("button").onclick = function () { openViewer(state.files.indexOf(pick)); };
   }
 
   /* ---------- viewer ---------- */
@@ -308,17 +414,11 @@
     $("lbFav").querySelector("span").textContent = state.favs.has(it.path) ? "В избранном" : "В избранное";
     $("lbPrev").hidden = $("lbNext").hidden = n < 2;
 
+    $("lbYa").hidden = it.media_type !== "video";
+    $("lbYa").href = yaUrl(it.path);
+
     if (it.media_type === "video") {
-      var v = el("video"); v.controls = true; v.playsInline = true; v.preload = "none";
-      if (it.preview) v.poster = previewAt(it.preview, "XXL");
-      stage.innerHTML = ""; stage.appendChild(v);
-      downloadHref(it.path).then(function (h) {
-        if (state.files[state.idx] !== it) return;
-        v.src = h;
-        v.addEventListener("error", function () {
-          stage.innerHTML = '<div class="lb__note"><p>Этот формат браузер не показывает. Скачайте файл — он откроется на компьютере или телефоне.</p></div>';
-        }, { once: true });
-      });
+      showVideo(stage, it);
     } else if (it.preview) {
       var img = new Image();
       img.alt = it.name; img.decoding = "async";
@@ -335,13 +435,82 @@
     });
   }
 
+  /* ---------- video ----------
+     Camera originals (4K HEVC 10-bit, PCM sound, 100+ Mbit/s) don't play in browsers.
+     Try the file in the page; if nothing shows up, offer Yandex Disk's own player, which transcodes. */
+  function yaUrl(path) {
+    var id = shortId(state.key);
+    if (/^https?:/.test(id) && state.root && state.root.public_url) id = shortId(state.root.public_url);
+    var tail = path.split("/").map(encodeURIComponent).join("/");
+    return /^https?:/.test(id) ? id : "https://disk.yandex.ru/d/" + id + tail;
+  }
+  function showVideo(stage, it) {
+    var poster = it.preview ? previewAt(it.preview, "XXXL") : "";
+    stage.innerHTML = '<div class="vid">' + (poster ? '<img alt="" src="' + esc(poster) + '">' : "") +
+      '<button class="vid__play" type="button" aria-label="Смотреть">' + PLAY + '</button></div>';
+    var box = stage.querySelector(".vid");
+    box.querySelector(".vid__play").onclick = function () {
+      box.classList.add("is-trying");
+      box.insertAdjacentHTML("beforeend", '<span class="lb__spin"></span>');
+      downloadHref(it.path).then(function (h) {
+        if (state.files[state.idx] !== it) return;
+        var v = el("video"); v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = "auto";
+        if (poster) v.poster = poster;
+        var ok = false;
+        var fail = function () {
+          if (ok || state.files[state.idx] !== it) return;
+          ok = true; v.pause(); v.removeAttribute("src"); v.load(); v.remove();
+          videoFallback(box, it);
+        };
+        var timer = setTimeout(function () { if (v.readyState < 2 || !v.videoWidth) fail(); }, 9000);
+        v.addEventListener("error", fail, { once: true });
+        v.addEventListener("loadedmetadata", function () { if (!v.videoWidth) fail(); });
+        v.addEventListener("playing", function () {
+          if (!v.videoWidth) return fail();
+          ok = true; clearTimeout(timer);
+          stage.innerHTML = ""; stage.appendChild(v);
+          v.style.cssText = "";
+          watchStalls(stage, v, it);
+        }, { once: true });
+        v.src = h;
+        v.style.position = "absolute"; v.style.opacity = "0"; v.style.pointerEvents = "none";
+        box.appendChild(v);
+      }).catch(function () { videoFallback(box, it); });
+    };
+  }
+  // a 4K original often plays but keeps stopping to load: then point to the smooth player
+  function watchStalls(stage, v, it) {
+    var t = null, shown = false;
+    v.addEventListener("waiting", function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        if (shown || !stage.contains(v)) return; shown = true;
+        var bar = el("div", "vid__stall");
+        bar.innerHTML = '<span>Тяжёлый файл, подгружается медленно.</span><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">Плавнее в плеере Яндекса ↗</a>';
+        stage.appendChild(bar);
+      }, 2500);
+    });
+    v.addEventListener("playing", function () { clearTimeout(t); });
+  }
+  function videoFallback(box, it) {
+    box.classList.remove("is-trying"); box.classList.add("is-off");
+    var s = box.querySelector(".lb__spin"); if (s) s.remove();
+    var p = box.querySelector(".vid__play"); if (p) p.remove();
+    var note = el("div", "vid__note");
+    note.innerHTML = '<p>Это исходник с камеры — браузер его не покажет.<br>Посмотрите в плеере Яндекс Диска или скачайте файл.</p>' +
+      '<div class="g__actions"><a class="pill pill--light" target="_blank" rel="noreferrer" href="' + esc(yaUrl(it.path)) + '">Смотреть на Яндекс Диске ↗</a>' +
+      '<button class="pill pill--dark" type="button">Скачать · ' + bytes(it.size) + '</button></div>';
+    note.querySelector("button").onclick = function () { $("lbDl").click(); };
+    box.appendChild(note);
+  }
+
   /* ---------- maker (no ?d=) ---------- */
   function maker() {
     $("maker").hidden = false;
     $("zipTop").hidden = true;
     var base = location.origin + location.pathname;
     $("makerForm").addEventListener("submit", function (e) { e.preventDefault(); build(); });
-    ["mLink", "mTitle", "mKicker"].forEach(function (id) { $(id).addEventListener("input", debounce(build, 450)); });
+    ["mLink", "mTitle", "mKicker", "mCover"].forEach(function (id) { $(id).addEventListener("input", debounce(build, 450)); });
     $("mCopy").onclick = function () { copy($("mUrl").href).then(function () { toast("Ссылка скопирована"); }); };
 
     function build() {
@@ -354,6 +523,7 @@
         var o = { d: shortId(link) };
         if ($("mTitle").value.trim()) o.t = $("mTitle").value.trim();
         if ($("mKicker").value.trim()) o.k = $("mKicker").value.trim();
+        if ($("mCover").value.trim()) o.c = $("mCover").value.trim();
         var url = base + "?" + q(o);
         $("mUrl").href = url; $("mUrl").textContent = url; $("mOpen").href = url;
         if (!$("mTitle").value.trim()) $("mTitle").placeholder = j.name;

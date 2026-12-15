@@ -104,23 +104,34 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .tabs button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .tabs button .mono { opacity: .55; margin-left: 6px; font-size: 11px; }
 
-/* ---------- Grid (masonry by columns) ---------- */
-.grid { columns: 3 320px; column-gap: 14px; margin-top: clamp(32px, 4vw, 56px); }
-.tile { break-inside: avoid; margin-bottom: 14px; position: relative; opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .9s var(--ease); }
+/* ---------- Cover ---------- */
+.cover { margin: clamp(28px, 4vw, 56px) 0 0; }
+.cover button { display: block; width: 100%; height: clamp(320px, 72vh, 860px); overflow: hidden; cursor: zoom-in; background: var(--paper-2) center / cover no-repeat; }
+.cover img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 1s ease, transform 1.8s var(--ease); }
+.cover img.is-loaded { opacity: 1; transform: none; }
+
+/* ---------- Grid: justified rows, laid out in gallery.js ---------- */
+.grid { margin-top: clamp(32px, 4vw, 56px); }
+.grow { display: flex; }
+.grow--feature { justify-content: center; }
+.tile { position: relative; flex: none; opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .9s var(--ease); }
 .tile.is-in { opacity: 1; transform: none; }
-.tile__open { display: block; width: 100%; position: relative; overflow: hidden; background: var(--paper-2); cursor: zoom-in; }
-.tile__open img { width: 100%; height: auto; transition: transform .9s var(--ease), opacity .6s ease; opacity: 0; }
+.tile__open { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; cursor: zoom-in; background: var(--paper-2) center / cover no-repeat; }
+.tile__open img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: transform .9s var(--ease), opacity .6s ease; }
 .tile__open img.is-loaded { opacity: 1; }
 .tile:hover .tile__open img { transform: scale(1.025); }
-.tile__ph { aspect-ratio: 3 / 2; display: grid; place-items: center; color: var(--mute); }
+.tile__ph { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; gap: 10px; color: var(--mute); background: var(--paper-2); }
+.tile--dir .tile__ph { cursor: pointer; transition: background .25s, color .25s; }
+.tile--dir:hover .tile__ph { background: var(--ink); color: var(--paper); }
 .tile__badge {
   position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 9px 5px 7px; border-radius: 999px; background: rgba(18,17,16,.72); color: var(--paper);
   backdrop-filter: blur(6px); font-size: 11px;
 }
-.tile__badge svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
-.tile__cap { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0 0; color: var(--mute); font-size: 11px; opacity: 0; transition: opacity .3s; }
-.tile:hover .tile__cap, .tile:focus-within .tile__cap { opacity: 1; }
+.tile__badge svg, .vid__play svg { fill: currentColor; stroke: none; }
+.tile__badge svg { width: 12px; height: 12px; }
+.tile__name { position: absolute; right: 10px; bottom: 10px; color: #fff; font-size: 11px; text-shadow: 0 1px 8px rgba(0,0,0,.5); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .4s var(--ease); }
+.tile:hover .tile__name { opacity: 1; transform: none; }
 .tile__fav {
   position: absolute; right: 10px; top: 10px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(239,235,227,.85); color: var(--ink); backdrop-filter: blur(6px);
@@ -129,7 +140,21 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .tile__fav svg { width: 18px; height: 18px; }
 .tile:hover .tile__fav, .tile__fav:focus-visible, .tile__fav[aria-pressed="true"] { opacity: 1; transform: none; }
 .tile__fav[aria-pressed="true"] svg { fill: var(--ember); stroke: var(--ember); }
-@media (hover: none) { .tile__fav { opacity: 1; transform: none; } .tile__cap { opacity: 1; } }
+@media (hover: none) { .tile__fav { opacity: 1; transform: none; width: 32px; height: 32px; right: 6px; top: 6px; } .tile__fav svg { width: 15px; height: 15px; } }
+.sk-rows { display: grid; gap: 12px; }
+.sk-row { display: flex; gap: 12px; height: clamp(150px, 22vw, 340px); }
+
+/* ---------- Video in the viewer ---------- */
+.vid { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.vid > img { max-width: 100%; max-height: 100%; object-fit: contain; transition: opacity .4s, filter .4s; }
+.vid.is-off > img { opacity: .35; filter: blur(2px); }
+.vid__play { position: absolute; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: rgba(239,235,227,.92); color: var(--ink); transition: transform .35s var(--ease), background .2s; }
+.vid__play:hover { transform: scale(1.08); }
+.vid__play svg { width: 30px; height: 30px; margin-left: 4px; }
+.vid.is-trying .vid__play { display: none; }
+.vid__note { position: absolute; display: grid; gap: 18px; justify-items: center; text-align: center; color: var(--paper); padding: 0 20px; animation: rise .5s var(--ease); }
+.vid__note p { font-size: clamp(17px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.02em; }
+.vid__note .g__actions { justify-content: center; }
 
 .g__more { text-align: center; color: var(--mute); padding: 40px 0; }
 
@@ -204,9 +229,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .empty p { margin-top: 24px; color: var(--mute); max-width: 44ch; }
 
 @media (max-width: 720px) {
-  .grid { columns: 2; column-gap: 8px; }
-  .tile { margin-bottom: 8px; }
-  .tile__cap { display: none; }
+  .tile__name { display: none; }
+  .cover button { height: 58vh; }
   .g__actions { width: 100%; }
   .g__actions .btn { flex: 1; justify-content: center; }
   .steps { grid-template-columns: 1fr; }
@@ -221,3 +245,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tile { opacity: 1; transform: none; }
 }
+.lb__stage { position: relative; }
+.vid__stall { position: absolute; left: 50%; bottom: calc(var(--gutter) + 56px); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px; background: rgba(13,12,11,.82); backdrop-filter: blur(10px); color: var(--paper); font-size: 14px; white-space: nowrap; animation: rise .5s var(--ease); }
+@media (max-width: 720px) { .vid__stall { flex-direction: column; border-radius: 16px; padding: 12px; white-space: normal; text-align: center; } }
