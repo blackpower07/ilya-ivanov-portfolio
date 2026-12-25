@@ -13,7 +13,7 @@
 
   /* The route, in screens of scroll: stand still, then cross */
   const CROSS = .8, STAY = .45, from = [];
-  let at = 0;                                      // the cover stands clean, the first border comes in with the scroll
+  let at = -.016;                                  // the first border already shows at the edge of the cover
   const stop = lands.map((_, i) => { if (!i) return 0; from[i] = at; at += CROSS; const s = at; at += STAY; return s; });
   const seaAt = at, SEA = .5, sayAt = at + SEA + .1, SAY = 1.05, END = sayAt + SAY + .3;
   trip.style.setProperty("--n", END.toFixed(2));
