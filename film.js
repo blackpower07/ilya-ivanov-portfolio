@@ -20,7 +20,7 @@ function start() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   if (!renderer.getContext()) return fail();
   host.appendChild(canvas);
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -42,7 +42,7 @@ function start() {
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.66; ground.receiveShadow = true;
   scene.add(ground);
 
-  const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(24, 1, 1, 80);
 
   /* ---------- Dimensions (world units: film height = 1) ---------- */
   const FH = 1, WH = 0.7, WW = 1.05, P = 1.16;
@@ -53,26 +53,30 @@ function start() {
   /* ---------- Textures: posters first, videos swapped in one by one after load ---------- */
   const loader = new THREE.TextureLoader();
   const videos = [];
-  const texCache = new Map();      // src -> { tex, mats:Set, m }
+  const texCache = new Map();      // src -> { tex, m, v }; tex turns from the poster into the video once it can play
   const pendingVideos = [];
   function prep(t) { t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }
-  function mediaTexture(m, mat) {
+  let slots = 0;                   // how many videos may be fetched at once (0 until the page has loaded)
+  function mediaTexture(m) {
     const src = m.type === "video" ? (m.frame || m.src) : m.src;
     let e = texCache.get(src);
     if (!e) {
       const url = m.type === "video" ? (m.framePoster || m.poster) : (m.thumb || m.src);
       const tex = prep(loader.load(url, (t) => fit(t, t.image.width / t.image.height, m.focus)));
       fit(tex, 1.5, m.focus);
-      e = { tex, mats: new Set(), m, src };
+      e = { tex, m, src, v: null };
       texCache.set(src, e);
-      if (m.type === "video" && !reduced) pendingVideos.push(e);
+      if (m.type === "video" && !reduced) { pendingVideos.push(e); loadNextVideo(); }
     }
-    if (mat) e.mats.add(mat);
     return e.tex;
   }
   function loadNextVideo() {
-    const e = pendingVideos.shift();
-    if (!e) return;
+    // only clips that are out on the film: the rest wait for their turn, so a phone fetches three of them and not seventeen
+    if (!slots || !pendingVideos.length) return;
+    const on = new Set(cells.filter((c) => c.mesh.visible).map((c) => c.f.media)), i = pendingVideos.findIndex((e) => on.has(e.m));
+    if (i < 0) return;
+    slots--;
+    const [e] = pendingVideos.splice(i, 1);
     const v = document.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "auto", crossOrigin: "anonymous" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
@@ -81,17 +85,18 @@ function start() {
       if (done) return; done = true;
       const vt = prep(new THREE.VideoTexture(v));
       fit(vt, v.videoWidth ? v.videoWidth / v.videoHeight : 16 / 9, e.m.focus);
-      for (const mat of e.mats) { mat.map = vt; }
+      e.tex = vt; e.v = v;
+      for (const c of cells) if (c.f.media === e.m) c.mesh.material.map = vt;
       videos.push(v);
-      if (inView && pageVisible) v.play().catch(() => {});
-      loadNextVideo();
+      syncVideos();
+      slots++; loadNextVideo();
     };
     v.addEventListener("canplaythrough", ready, { once: true });
-    v.addEventListener("error", () => { done = true; loadNextVideo(); }, { once: true });
+    v.addEventListener("error", () => { if (done) return; done = true; slots++; loadNextVideo(); }, { once: true });
     setTimeout(ready, 8000);
     v.src = e.src;
   }
-  const startVideos = () => (window.requestIdleCallback || setTimeout)(() => { loadNextVideo(); loadNextVideo(); }, { timeout: 1500 });
+  const startVideos = () => (window.requestIdleCallback || setTimeout)(() => { slots = 2; loadNextVideo(); loadNextVideo(); }, { timeout: 1500 });
   if (document.readyState === "complete") startVideos(); else addEventListener("load", startVideos, { once: true });
   // cover-fit a texture into the WW×WH window
   function fit(t, a, focus = 0.5) {
@@ -101,7 +106,7 @@ function start() {
   }
 
   /* ---------- Film base texture: 3 pitches with perforation and edge print ---------- */
-  const PX = 256;
+  const PX = 512;
   const baseCanvas = document.createElement("canvas");
   baseCanvas.width = Math.round(3 * P * PX); baseCanvas.height = PX;
   const baseTex = new THREE.CanvasTexture(baseCanvas);
@@ -117,7 +122,7 @@ function start() {
       const x = i * per + (per - hw) / 2;
       for (const y of [H * 0.035, H - H * 0.035 - hh]) {
         c.save(); c.globalCompositeOperation = "destination-out";
-        c.beginPath(); c.roundRect(x, y, hw, hh, 3); c.fill(); c.restore();
+        c.beginPath(); c.roundRect(x, y, hw, hh, 6); c.fill(); c.restore();
       }
     }
     c.fillStyle = "#1c1a18";
@@ -131,6 +136,9 @@ function start() {
       if (k === 0) c.fillText(stock, x0 + 0.12 * PX, H * 0.128);
       c.fillText(`${12 + k}  ▸  ${12 + k}A`, x0 + 0.12 * PX, H - H * 0.128);
     }
+    // the cut edge of the film catches the light
+    c.fillStyle = "rgba(255, 236, 208, .34)"; c.fillRect(0, 0, W, 3);
+    c.fillStyle = "rgba(255, 236, 208, .16)"; c.fillRect(0, H - 3, W, 3);
     baseTex.needsUpdate = true;
   }
   paintBase();
@@ -234,29 +242,53 @@ function start() {
 
   /* ---------- The curve ---------- */
   const NS = 320;
-  const fx = new Float32Array(NS + 1), fy = new Float32Array(NS + 1), fz = new Float32Array(NS + 1), fs = new Float32Array(NS + 1), ft = new Float32Array(NS + 1);
+  const nodes = () => new Float32Array(NS + 1);
+  const fx = nodes(), fy = nodes(), fz = nodes(), fs = nodes(), ft = nodes();
+  const tx = nodes(), ty = nodes(), tz = nodes();   // smooth tangent at every node
   let Ls = 1, sMin = -Math.PI * RL, sMax = 1;
   let tau = 0, amp = reduced ? 0.6 : 0;   // wave clock and amplitude
   let whip = 0;                           // extra bend from dragging
 
+  // How far the film may turn away from the viewer. Past ~40° a frame is seen almost edge-on and looks squashed.
+  const MAX_Z = 0.8, MAX_Y = 0.4, MAX_TWIST = 0.42;
+  const CALM = { from: -0.5, to: 0.05, y: 0.86, z: 0.74 };
   function rebuildCurve() {
     const ax = -XR, bx = XR;
+    // the film stays flat until it leaves the reels; h = half of the free span between them
+    const h = Math.max(0.2, XR - RF * 1.02), room = Math.min(1, h / 3);
     // slow, incommensurate drifts: the shape keeps changing and never repeats exactly
     const m1 = 0.75 + 0.25 * Math.sin(tau * 0.071), m2 = 0.65 + 0.35 * Math.sin(tau * 0.053 + 1.3), m3 = Math.sin(tau * 0.037 + 0.4);
-    const k1 = 0.55 + 0.07 * Math.sin(tau * 0.043), k2 = 0.42 + 0.06 * Math.sin(tau * 0.029 + 2.1);
-    const az = 1.1 * m1 * (1 + whip * 0.5) * amp, ay = 0.5 * m2 * amp, at = 0.95 * m3 * amp;
-    const clear = RF * 1.02;               // the film stays flat until it leaves the reel
-    let s = 0, px = 0, py = 0, pz = 0;
+    // waves are measured in spans, not in screen units, so a phone gets the same gentle bend as a desktop
+    const k1 = (0.55 + 0.07 * Math.sin(tau * 0.043)) / room, k2 = (0.42 + 0.06 * Math.sin(tau * 0.029 + 2.1)) / room;
+    const az = 1.1 * room * m1 * (1 + whip * 0.25) * amp, ay = (phone ? 0.2 : 0.5) * room * m2 * amp;       // a phone has less room for the name, so there the film swings less
+    const at = MAX_TWIST * Math.min(1, 0.45 + room * 0.55) * m3 * amp;
+    let sz = 0, sy = 0, wz = 0, wy = 0;
+    // the surname stands on the right: there the film runs calmer, so it covers the feet of every letter by about the same
     for (let i = 0; i <= NS; i++) {
-      const t = i / NS, sm = t * t * (3 - 2 * t);
-      const x = ax + (bx - ax) * t;
-      const e = Math.max(0, Math.min(1, (Math.min(x - ax, bx - x) - clear) / 1.7)), env = e * e * (3 - 2 * e);
-      const y = env * ay * Math.sin(k2 * x + tau * 0.27);
-      const z = RL + (RR - RL) * sm + env * az * (Math.sin(k1 * x - tau * 0.42) + 0.25 * Math.sin(1.1 * x + tau * 0.6 + 2.0));
-      if (i) s += Math.hypot(x - px, y - py, z - pz);
-      fx[i] = x; fy[i] = y; fz[i] = z; fs[i] = s;
-      ft[i] = env * at * Math.sin(0.5 * x - tau * 0.3 + 1.1);
-      px = x; py = y; pz = z;
+      const x = ax + ((bx - ax) * i) / NS, u = Math.min(1, Math.abs(x) / h);
+      // one smooth bump over the whole free span: flat at both reels, no corner anywhere, the middle included
+      const env = Math.pow(1 - u * u, 2);
+      const c = Math.max(0, Math.min(1, (x / h - CALM.from) / (CALM.to - CALM.from))), side = c * c * (3 - 2 * c);
+      const y = env * ay * (1 - CALM.y * side) * Math.sin(k2 * x + tau * 0.27);
+      const z = env * az * (1 - CALM.z * side) * (Math.sin(k1 * x - tau * 0.42) + 0.25 * Math.sin(2 * k1 * x + tau * 0.6 + 2.0));
+      if (i) { const dx = x - fx[i - 1]; sz = Math.max(sz, Math.abs(z - wz) / dx); sy = Math.max(sy, Math.abs(y - wy) / dx); }
+      fx[i] = x; fy[i] = y; fz[i] = z; ft[i] = env * at * Math.sin((0.5 / room) * x - tau * 0.3 + 1.1);
+      wz = z; wy = y;
+    }
+    // soft ceiling on the steepest slope: gentle shapes pass untouched, wild ones are scaled down as a whole
+    const cap = (v, m) => (v > 1e-5 ? (m * Math.tanh(v / m)) / v : 1);
+    const cz = cap(sz, MAX_Z), cy = cap(sy, MAX_Y);
+    let s = 0;
+    for (let i = 0; i <= NS; i++) {
+      const t = i / NS;
+      fy[i] *= cy;
+      fz[i] = fz[i] * cz + RL + (RR - RL) * t * t * (3 - 2 * t);
+      if (i) s += Math.hypot(fx[i] - fx[i - 1], fy[i] - fy[i - 1], fz[i] - fz[i - 1]);
+      fs[i] = s;
+    }
+    for (let i = 0; i <= NS; i++) {
+      const p = Math.max(0, i - 1), n = Math.min(NS, i + 1), dx = fx[n] - fx[p], dy = fy[n] - fy[p], dz = fz[n] - fz[p], l = Math.hypot(dx, dy, dz);
+      tx[i] = dx / l; ty[i] = dy / l; tz[i] = dz / l;
     }
     Ls = s; sMin = -Math.PI * RL; sMax = Ls + Math.PI * RR;
   }
@@ -278,7 +310,7 @@ function start() {
     while (hi - lo > 1) { const m = (lo + hi) >> 1; if (fs[m] < s) lo = m; else hi = m; }
     const k = (s - fs[lo]) / (fs[hi] - fs[lo] || 1);
     o.p.set(fx[lo] + (fx[hi] - fx[lo]) * k, fy[lo] + (fy[hi] - fy[lo]) * k, fz[lo] + (fz[hi] - fz[lo]) * k);
-    o.T.set(fx[hi] - fx[lo], fy[hi] - fy[lo], fz[hi] - fz[lo]).normalize();
+    o.T.set(tx[lo] + (tx[hi] - tx[lo]) * k, ty[lo] + (ty[hi] - ty[lo]) * k, tz[lo] + (tz[hi] - tz[lo]) * k).normalize();
     o.B.copy(UP).addScaledVector(o.T, -o.T.dot(UP)).normalize();
     const tw = ft[lo] + (ft[hi] - ft[lo]) * k;
     o.B.applyQuaternion(_q.setFromAxisAngle(o.T, tw));
@@ -300,7 +332,42 @@ function start() {
   baseMesh.castShadow = true;
   scene.add(baseMesh);
 
+  /* ---------- Light behind the film ----------
+     The name stands behind the strip. Black letters showed through the perforations and melted into the black film,
+     so now and then they looked as if they lay on top of it. A band of paper travels right behind the film:
+     the holes stay light, and a hair of it shows above the edge, so the film always reads as the nearer thing. */
+  const ROWS = [[0.513, 1], [-0.5, 1]];
+  const glowGeo = new THREE.BufferGeometry(), GS = 160;
+  const gPos = new Float32Array((GS + 1) * ROWS.length * 3), gCol = new Float32Array((GS + 1) * ROWS.length * 4), gIdx = [];
+  for (let i = 0; i < GS; i++) for (let k = 0; k < ROWS.length - 1; k++) {
+    const a = i * ROWS.length + k, b = a + ROWS.length;
+    gIdx.push(a, a + 1, b, a + 1, b + 1, b);
+  }
+  glowGeo.setIndex(gIdx);
+  glowGeo.setAttribute("position", new THREE.BufferAttribute(gPos, 3));
+  glowGeo.setAttribute("color", new THREE.BufferAttribute(gCol, 4));
+  const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  glow.frustumCulled = false;
+  glow.renderOrder = 1;
+  scene.add(glow);
+  const paper = new THREE.Color(getComputedStyle(host).getPropertyValue("--film-light").trim() || "#F4EDE1");
+  function updateGlow() {
+    for (let i = 0; i <= GS; i++) {
+      const t = i / GS, o = sample(t * Ls);
+      // fades towards the reels: there the film lies on metal, not on paper
+      const e = Math.max(0, Math.min(1, (Math.min(t, 1 - t) * Ls - 1.25) / 0.7)), end = e * e * (3 - 2 * e);
+      for (let k = 0; k < ROWS.length; k++) {
+        const y = ROWS[k][0] * FH, n = (i * ROWS.length + k), j = n * 3;
+        gPos[j] = o.p.x + o.B.x * y - o.N.x * 0.03; gPos[j + 1] = o.p.y + o.B.y * y - o.N.y * 0.03; gPos[j + 2] = o.p.z + o.B.z * y - o.N.z * 0.03;
+        gCol[n * 4] = paper.r; gCol[n * 4 + 1] = paper.g; gCol[n * 4 + 2] = paper.b; gCol[n * 4 + 3] = ROWS[k][1] * end;
+      }
+    }
+    glowGeo.attributes.position.needsUpdate = true;
+    glowGeo.attributes.color.needsUpdate = true;
+  }
+
   function updateBase() {
+    updateGlow();
     for (let i = 0; i <= SEG; i++) {
       const s = sMin + ((sMax - sMin) * i) / SEG, o = sample(s);
       for (let side = 0; side < 2; side++) {
@@ -321,12 +388,12 @@ function start() {
   const FSEG = 20;
   let cells = [];
   function buildCells() {
-    const need = Math.ceil((sMax - sMin) / P / 3) * 3 + 3;
+    const need = Math.ceil((sMax - sMin) * 1.1 / P / 3) * 3 + 3;   // spare frames: the span gets longer when it waves
     if (cells.length === need) return;
     for (const c of cells) { scene.remove(c.mesh); c.mesh.geometry.dispose(); }
     cells = [];
     for (let j = 0; j < need; j++) {
-      const f = strip[j % strip.length];
+      const f = strip[j % strip.length];   // provisional: updateCells picks the real one by its place on the film
       const geo = new THREE.BufferGeometry();
       const pos = new Float32Array((FSEG + 1) * 2 * 3), uv = new Float32Array((FSEG + 1) * 2 * 2), idx = [];
       for (let i = 0; i <= FSEG; i++) { uv[i * 4] = i / FSEG; uv[i * 4 + 1] = 1; uv[i * 4 + 2] = i / FSEG; uv[i * 4 + 3] = 0; }
@@ -334,23 +401,24 @@ function start() {
       geo.setIndex(idx);
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
       geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-      const sat = { value: 0.3 };
+      const sat = { value: 0.6 };
       const mat = new THREE.MeshBasicMaterial({ side: THREE.FrontSide, toneMapped: false });
-      mat.map = mediaTexture(f.media, mat);
+      mat.map = mediaTexture(f.media);
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uSat = sat;
         sh.fragmentShader = "uniform float uSat;\n" + sh.fragmentShader.replace("#include <map_fragment>",
-          "#include <map_fragment>\nfloat lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\ndiffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, uSat) * mix(0.86, 1.0, uSat);");
+          "#include <map_fragment>\nfloat lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\ndiffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, uSat) * mix(0.8, 1.0, uSat);");
       };
       const mesh = new THREE.Mesh(geo, mat);
       mesh.frustumCulled = false;
       mesh.castShadow = true;
       mesh.userData.j = j;
       scene.add(mesh);
-      cells.push({ j, f, mesh, pos, sat, lift: 0, s: 0 });
+      cells.push({ j, f, n: j, mesh, pos, sat, lift: 0, s: 0 });
     }
   }
 
+  const touch = matchMedia("(hover: none)").matches;
   let offset = 0;
   const _v = new THREE.Vector3();
   function updateCells() {
@@ -358,12 +426,21 @@ function start() {
     for (const c of cells) {
       const sc = sMin + ((((c.j * P + offset + P / 2 - sMin) % R) + R) % R);
       c.s = sc;
+      // the film is one endless sequence: a cell that wraps round picks up the next picture, so nothing repeats early
+      const n = Math.round((sc - offset - P / 2) / P);
+      if (n !== c.n) {
+        c.n = n;
+        c.f = strip[((n % strip.length) + strip.length) % strip.length];
+        c.mesh.material.map = mediaTexture(c.f.media);
+      }
       const vis = sc - WW / 2 > sMin && sc + WW / 2 < sMax;
       c.mesh.visible = vis;
       if (!vis) continue;
       const target = c === hot ? 1 : 0;
       c.lift += (target - c.lift) * 0.14;
-      c.sat.value = 0.3 + 0.7 * c.lift;
+      // touch screens have no hover: there the frame passing the middle comes up in full colour by itself
+      const mid = touch ? Math.max(0, 1 - Math.abs(sc - Ls / 2) / (P * 0.9)) : 0;
+      c.sat.value = 0.6 + 0.4 * Math.max(c.lift, mid * mid * (3 - 2 * mid));
       for (let i = 0; i <= FSEG; i++) {
         const s = sc + (i / FSEG - 0.5) * WW, o = sample(s);
         const out = 0.014 + c.lift * 0.2;
@@ -379,7 +456,7 @@ function start() {
   }
 
   /* ---------- Layout ---------- */
-  let W = 1, H = 1, halfW = 5;
+  let W = 1, H = 1, halfW = 5, phone = false;
   function layout() {
     const r = host.getBoundingClientRect();
     W = Math.max(1, r.width); H = Math.max(1, r.height);
@@ -387,10 +464,18 @@ function start() {
     const aspect = W / H, tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     camera.aspect = aspect;
     // film height ≈ 12% of the stage on desktop; reels sit on the screen edges
-    let D = aspect < 1 ? 1.7 / (tan * aspect) : 5.8 / (2 * tan);
+    const narrow = aspect < 1;
+    phone = W <= 600 && narrow;
+    let D = narrow ? (phone ? Math.min(1.36, Math.max(1.1, 1.1 + (aspect - 0.46) * 1.7)) : 1.7) / (tan * aspect) : 5.8 / (2 * tan);
     halfW = D * tan * aspect;
-    XR = aspect < 1 ? halfW - 0.05 : Math.min(halfW - 0.35, 9);
-    const lookY = aspect < 1 ? 0.55 : 0.75;
+    // on a phone the reels slide half off the screen, which leaves the film room to bend
+    XR = Math.max(RF + 0.95, narrow ? halfW + (phone ? 1.02 : 0.86) : Math.min(halfW - 0.35, 9));
+    let lookY = narrow ? 0.3 : 0.75;
+    if (phone) {
+      // on a phone the name stands right under the header and the film right under the name: aim the camera so that the film lands there
+      const name = document.querySelector(".hero__name"), half = FH / 2 * H / (2 * D * tan), y = 74 + (name ? name.offsetHeight : 0) * 0.92 + half + Math.max(0, H - 690) * 0.36;
+      lookY = D * 0.2 + (D - 0.6) * Math.tan(Math.atan((-D * 0.2) / (D - RL)) - Math.atan((1 - 2 * y / H) * tan));
+    }
     camera.position.set(0, D * 0.2, D);
     camera.lookAt(0, lookY, 0.6);
     camera.updateProjectionMatrix();
@@ -398,7 +483,10 @@ function start() {
     reelR.position.set(XR, 0, 0);
     rebuildCurve();
     buildCells();
+    if (ready) paint();       // a resized canvas is blank until the next frame: draw at once, so it never flashes or stretches
   }
+  let ready = false;
+  function paint() { updateBase(); updateCells(); renderer.render(scene, camera); }
 
   /* ---------- Interaction ---------- */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -463,11 +551,78 @@ function start() {
     const c = pick();
     if (c) dispatchEvent(new CustomEvent("film:open", { detail: { index: c.f.pi, k: c.f.k } }));
   });
+  /* The wheel winds the film while the pointer is on it; anywhere else the page scrolls as usual.
+     A visitor who only wants to get down the page is never held: after a dozen frames wound in one go the page takes over,
+     and the film takes the wheel back as soon as the mouse moves. */
+  let wound = 0, held = false, lastWheel = 0;
+  const HOLD = 2600;                      // px of wheel the film keeps before letting the page go
+  const onFilm = () => {
+    if (!pointer || pointer.type !== "mouse") return false;
+    baseGeo.computeBoundingSphere();
+    // the film breathes: a finger's width above and below its edges still counts
+    return [0, -34, 34].some((d) => {
+      ndc.set((pointer.x / W) * 2 - 1, -((pointer.y + d) / H) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      return ray.intersectObject(baseMesh, false).length > 0;
+    });
+  };
+  canvas.addEventListener("pointermove", (e) => { if (Math.hypot(e.movementX, e.movementY) > 1) wound = 0; });
+  // a turn of the wheel belongs to whoever got its first notch: a page on its way through the hero is not caught by the film, and the other way round
+  addEventListener("wheel", (e) => { if (!e.defaultPrevented) held = false; lastWheel = performance.now(); }, { passive: true });
   canvas.addEventListener("wheel", (e) => {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); nudge -= e.deltaX * 0.012; }
+    if (e.ctrlKey) return;                // pinch zoom
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+    const dx = e.deltaX * unit, dy = e.deltaY * unit, side = Math.abs(dx) > Math.abs(dy), same = performance.now() - lastWheel < 220;
+    if (!side && (wound > HOLD || (same ? !held : scrollY > innerHeight * .3 || !onFilm()))) return;
+    e.preventDefault();
+    held = true;
+    const d = side ? dx : dy;
+    wound += Math.abs(d);
+    nudge -= Math.max(-240, Math.min(240, d)) * 0.0085;
+    dispatchEvent(new CustomEvent("film:wound"));
   }, { passive: false });
 
+  /* ---------- The name stands on the film ----------
+     The film drifts, the letters do not. So look ahead: take the lowest line the upper edge of the film ever reaches
+     under the surname and lower the name to it. From then on the film always covers the feet of the letters. */
+  const nameEl = document.querySelector(".hero__name"), lastLine = document.querySelector(".hero__l2");
+  function settle() {
+    if (!nameEl || !lastLine) return;
+    const held = nameEl.style.getPropertyValue("--sink");
+    nameEl.style.transition = "none"; nameEl.style.setProperty("--sink", "0px");       // measured at rest, not half-way through its glide
+    const css = getComputedStyle(lastLine), m = document.createElement("canvas").getContext("2d");
+    m.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+    const f = m.measureText("I"), cap = f.actualBoundingBoxAscent, box = lastLine.getBoundingClientRect(), top = host.getBoundingClientRect().top;
+    const base = box.top - top + (box.height - f.fontBoundingBoxAscent - f.fontBoundingBoxDescent) / 2 + f.fontBoundingBoxAscent;
+    const range = document.createRange(); range.selectNodeContents(lastLine);
+    const word = range.getBoundingClientRect(), keep = [tau, amp, whip], edge = [];
+    amp = reduced ? 0.6 : 1; whip = 0;
+    for (let q = 0; q < (reduced ? 1 : 56); q++) {
+      if (!reduced) tau = q * 13.7;
+      rebuildCurve();
+      let x0 = 0, y0 = 0, low = -1e9;
+      for (let i = 0; i <= 90; i++) {
+        const o = sample((i / 90) * Ls);
+        _v.copy(o.p).addScaledVector(o.B, FH / 2).project(camera);
+        const x = ((_v.x + 1) / 2) * W, y = ((1 - _v.y) / 2) * H;
+        if (i && x > word.left + word.width * 0.03 && x0 < word.right - word.width * 0.03) low = Math.max(low, y, y0);
+        x0 = x; y0 = y;
+      }
+      edge.push(low);
+    }
+    [tau, amp, whip] = keep;
+    rebuildCurve();
+    edge.sort((a, b) => a - b);
+    const line = edge[Math.floor(edge.length * 0.96)];
+    if (held) nameEl.style.setProperty("--sink", held); else nameEl.style.removeProperty("--sink");
+    void nameEl.offsetWidth; nameEl.style.transition = "";
+    nameEl.style.setProperty("--sink", `${(line + cap * 0.07 - base).toFixed(1)}px`);
+    settle.info = { cap, base, range: [edge[0], line, edge[edge.length - 1]].map((v) => +((v - line) / cap).toFixed(2)), sink: +((line + cap * 0.07 - base) / cap).toFixed(2) };
+  }
+  document.fonts && document.fonts.ready.then(settle);
+
   window.FILM = {
+    get name() { return settle.info; },
     scrub(dir) { nudge += dir * P * 2; },
     pause(v) { paused = v; },
     get paused() { return paused; },
@@ -477,13 +632,17 @@ function start() {
   new IntersectionObserver(([en]) => { inView = en.isIntersecting; syncVideos(); }).observe(host);
   document.addEventListener("visibilitychange", () => { pageVisible = !document.hidden; syncVideos(); });
   function syncVideos() {
-    for (const v of videos) {
-      if (inView && pageVisible) v.play().catch(() => {}); else v.pause();
+    // only the clips that are out on the film right now play; the ones wound on a reel wait
+    const on = new Set(cells.filter((c) => c.mesh.visible).map((c) => c.f.media));
+    for (const e of texCache.values()) {
+      if (!e.v) continue;
+      if (inView && pageVisible && on.has(e.m)) { if (e.v.paused) e.v.play().catch(() => {}); } else if (!e.v.paused) e.v.pause();
     }
+    if (inView && pageVisible) for (let n = slots; n > 0; n--) loadNextVideo();
   }
 
   /* ---------- Loop ---------- */
-  let last = performance.now(), t0 = last;
+  let last = performance.now(), t0 = last, nowF = null, syncT = 0;
   function frame(t) {
     requestAnimationFrame(frame);
     if (!inView || !pageVisible) { last = t; return; }
@@ -500,6 +659,7 @@ function start() {
 
     const target = hot || paused || dragging ? 0 : BASE;
     speed += (target - speed) * Math.min(1, dt * (hot ? 6 : 2));
+    ready = true;
     let delta = speed * dt + (reduced ? 0 : (1 - ease) * 4.5 * dt);
     if (Math.abs(nudge) > 0.001) { const d = nudge * Math.min(1, dt * 6); delta += d; nudge -= d; }
     delta += dragDelta; dragDelta = 0;
@@ -517,13 +677,15 @@ function start() {
     if (!hot) {
       let best = null, bd = Infinity;
       for (const cl of cells) { const d = Math.abs(cl.s - Ls / 2); if (cl.mesh.visible && d < bd) { bd = d; best = cl; } }
-      if (best && (!nowCell || best.f !== nowCell.f)) { nowCell = best; emitNow(best, false); }
+      if (best && (best !== nowCell || best.f !== nowF)) { nowCell = best; nowF = best.f; emitNow(best, false); }
+      if (t - syncT > 400) { syncT = t; syncVideos(); }
     }
     renderer.render(scene, camera);
   }
 
-  new ResizeObserver(layout).observe(host);
+  new ResizeObserver(() => { layout(); settle(); }).observe(host);
   layout();
+  settle();
   syncVideos();
   host.classList.add("is-ready");
   requestAnimationFrame(frame);

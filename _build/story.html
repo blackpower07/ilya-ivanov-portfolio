@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{descr}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{descr}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{site}}/media/v/pt-roca.jpg">
+<meta name="theme-color" content="#0D1312">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1312'/%3E%3Cpath d='M16 5v22' stroke='%23FF8A3D' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,250..400&family=Onest:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}story/story.css">
+{{alternates}}
+<link rel="preload" as="image" href="{{root}}media/v/pt-roca.jpg">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="bar__mark" href="{{home}}">{{name}}</a>
+  <nav class="bar__nav" aria-label="{{langLabel}}">{{langs}}</nav>
+</header>
+
+<main>
+<!-- One pinned stage. Every country lies on top of the one before it and is cut along the border line (story.js) -->
+<section class="trip" id="trip">
+  <div class="trip__pin" id="pin">
+    <div class="land land--cover" data-code="">
+      <div class="land__v"><video poster="{{root}}media/v/pt-roca.jpg" data-v="{{root}}media/v/pt-roca" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <h1>{{h1a}} <br>{{h1b}}</h1>
+      <div class="land__s"><p>{{coverText}}</p><p class="hint"><i></i>{{hint}}</p></div>
+    </div>
+{{lands}}
+    <div class="ans" id="ans">
+      <video poster="{{root}}media/v/mn-dusk.jpg" data-v="{{root}}media/v/mn-dusk" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="ans__t"><p>{{ansLead}}</p><h2 data-words>{{c5}}</h2></div>
+    </div>
+    <div class="line" id="line" aria-hidden="true"><span class="line__a"></span><span class="line__b"></span></div>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <img src="{{root}}media/story/end.jpg" srcset="{{root}}media/story/end-s.jpg 1400w, {{root}}media/story/end.jpg 2560w" sizes="max(100vw, 150vh)" alt="{{altEnd}}" width="2560" height="1706" loading="lazy">
+  <div class="end__t">
+    <h2>{{c6b}}</h2>
+    <p class="end__l"><a class="btn" href="{{home}}">{{endWork}}</a><a class="more" href="{{make}}">{{endMake}}</a></p>
+  </div>
+</section>
+</main>
+
+<nav class="rail" id="rail" aria-label="{{railLabel}}">{{rail}}</nav>
+<script src="{{root}}story/story.js"></script>
+</body>
+</html>

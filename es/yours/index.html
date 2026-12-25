@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Built from _build/yours.html. Edit there, then run: node _build/build.mjs -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una web sobre ti: un paseo, fotos y una película. Ilya Ivanov</title>
+<meta name="description" content="Caminamos por París o Barcelona, yo grabo y luego monto una web sobre ti: capítulos, tus palabras, fotos y una película.">
+<meta property="og:title" content="Una web sobre ti: un paseo, fotos y una película. Ilya Ivanov">
+<meta property="og:description" content="Caminamos por París o Barcelona, yo grabo y luego monto una web sobre ti: capítulos, tus palabras, fotos y una película.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ilya-ivanov-portfolio.vercel.app/media/v/pa-seine.jpg">
+<meta name="theme-color" content="#0D1312">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1312'/%3E%3Cpath d='M16 7v18' stroke='%23FF8A3D' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,250..400&family=Onest:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../yours/yours.css">
+<link rel="canonical" href="https://ilya-ivanov-portfolio.vercel.app/es/yours/">
+<link rel="alternate" hreflang="en" href="https://ilya-ivanov-portfolio.vercel.app/yours/">
+<link rel="alternate" hreflang="ru" href="https://ilya-ivanov-portfolio.vercel.app/ru/yours/">
+<link rel="alternate" hreflang="fr" href="https://ilya-ivanov-portfolio.vercel.app/fr/yours/">
+<link rel="alternate" hreflang="es" href="https://ilya-ivanov-portfolio.vercel.app/es/yours/">
+<link rel="alternate" hreflang="x-default" href="https://ilya-ivanov-portfolio.vercel.app/yours/">
+<link rel="preload" as="image" href="../../media/v/pa-seine.jpg">
+</head>
+<body>
+<header class="bar">
+  <a class="bar__mark" href="../">Ilya Ivanov</a>
+  <nav class="bar__nav" aria-label="Idioma"><a href="../../yours/" hreflang="en" lang="en" aria-label="English">EN</a><a href="../../ru/yours/" hreflang="ru" lang="ru" aria-label="Русский">RU</a><a href="../../fr/yours/" hreflang="fr" lang="fr" aria-label="Français">FR</a><span aria-current="true">ES</span></nav>
+</header>
+
+<main>
+<!-- The visitor's own cover: names, city and date go straight onto it, into the phone below and into the form -->
+<section class="cov" id="cov">
+  <div class="cov__v" aria-hidden="true"><video class="on" poster="../../media/v/pa-seine.jpg" muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video></div>
+  <div class="cov__h"><h1>Un paseo que se convierte en una web sobre ti</h1><label for="who">Escribe vuestros nombres y mira tu portada</label></div>
+  <div class="cov__b">
+    <p class="stamp"><span data-d></span> <span data-c></span></p>
+    <textarea id="who" rows="1" maxlength="42" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></textarea>
+    <div class="cov__c">
+      <fieldset><legend>Dónde</legend>
+        <label><input type="radio" name="city" value="0" checked><span>París</span></label><label><input type="radio" name="city" value="1"><span>Barcelona</span></label><label><input type="radio" name="city" value="2"><span>Otra ciudad</span></label>
+        <input id="other" type="text" maxlength="24" placeholder="Qué ciudad" aria-label="Qué ciudad" autocomplete="off" hidden>
+      </fieldset>
+      <label class="cov__w"><span>Cuándo</span><input id="when" type="date"></label>
+      <a class="btn" href="#order">Quiero una así</a>
+    </div>
+  </div>
+</section>
+
+<section class="in" id="in">
+  <div class="in__t">
+    <h2>Lo que recibes</h2>
+    <ol>
+      <li><h3>El paseo</h3><p>Dos o tres horas por tus lugares. Sin estudio ni poses: caminamos y hablamos.</p></li>
+      <li><h3>60–80 fotos</h3><p>Cada una editada a mano, con el mismo color que toda la historia.</p></li>
+      <li><h3>La película</h3><p>Uno o dos minutos para ti y una versión vertical para stories.</p></li>
+      <li><h3>Una web sobre ti</h3><p>Capítulos, tus palabras, fotos y película en tu propio enlace. Incluye un año en línea.</p></li>
+    </ol>
+  </div>
+  <div class="in__p"><div class="phone" role="img" aria-label="Un ejemplo de web en un teléfono"><div class="phone__s"><div class="mini" id="mini" aria-hidden="true">
+    <div class="mini__c"><img data-i="0" alt=""><p><span data-d></span></p><b data-n></b></div>
+    <div class="mini__t"><b>Salimos a por un café</b><p>Y volvimos con las farolas encendidas.</p></div>
+    <img data-i="1" alt="">
+    <div class="mini__g"><img data-i="2" alt=""><img data-i="3" alt=""></div>
+    <blockquote>Un puente más y a casa.</blockquote>
+    <div class="mini__f"><video muted loop playsinline preload="none"></video><i></i></div>
+    <div class="mini__t mini__t--end"><b>Así fue el día.</b><p><span data-n></span><br><span data-c></span>, <span data-long></span></p></div>
+  </div></div></div></div>
+</section>
+
+<section class="price" id="price">
+  <div><h2>Precio</h2><p class="price__b">desde 500 €</p><p>Grabación, edición, montaje, textos y web. Te digo la cifra exacta después de la llamada, antes de empezar.</p></div>
+  <ol>
+    <li><b>Una llamada</b><span>20 minutos. Me cuentas sobre quién es y elegimos la ruta.</span></li>
+    <li><b>El paseo</b><span>Te grabo a ti, las calles y la luz. Apunto tus palabras.</span></li>
+    <li><b>7–10 días</b><span>Monto los capítulos, la película y la web. Incluye una ronda de cambios.</span></li>
+    <li><b>Tu enlace</b><span>Lo abres tú primero y luego lo envías a quien quieras.</span></li>
+  </ol>
+</section>
+
+<section class="order" id="order">
+  <form class="form" id="form" novalidate>
+    <h2>Cuéntame sobre quién será la historia</h2>
+    <p class="form__s" id="sum" hidden><span></span> <a href="#cov">Cambiar</a></p>
+    <p class="form__i">Un par de líneas bastan. Respondo en un día.</p>
+    <div class="fld"><label for="n">Tu nombre</label><input id="n" name="name" autocomplete="name" maxlength="80" required aria-describedby="n-e"><p class="err" id="n-e"></p></div>
+    <div class="fld"><label for="c">Correo o Telegram</label><input id="c" name="contact" autocomplete="email" maxlength="120" required placeholder="nombre@mail.com o @usuario" aria-describedby="c-e"><p class="err" id="c-e"></p></div>
+    <div class="fld"><label for="m">Qué día quieres guardar</label><textarea id="m" name="message" rows="2" maxlength="2000" placeholder="Ciudad, ocasión, lo que te importa"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="w">Website</label><input id="w" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit"><span>Enviar</span></button>
+    <p class="form__st" role="status"></p>
+  </form>
+  <div class="faq">
+    <h2>Lo que me suelen preguntar</h2>
+    <details><summary>No sé posar</summary><p>No hace falta. La mayor parte del tiempo caminamos y hablamos, y yo grabo.</p></details>
+    <details><summary>¿Dónde grabas?</summary><p>En París y Barcelona. También voy a otras ciudades; el viaje se calcula aparte.</p></details>
+    <details><summary>¿Quién verá nuestra web?</summary><p>Las personas a las que envíes el enlace. No aparecerá en buscadores a menos que tú quieras.</p></details>
+    <details><summary>¿Qué pasa después de un año?</summary><p>Puedes prolongar la web. Las fotos y la película son tuyas en cualquier caso.</p></details>
+    <a class="own" href="../story/"><img src="../../media/v/pt-roca-sm.jpg" alt="" loading="lazy" width="720" height="405"><span>La primera la hice sobre mí</span><b>Ver «Siete países en cinco años»</b></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a href="../">Portfolio: películas y fotografías</a>
+  <span><a data-social="telegram" href="https://t.me/vonavilya">Telegram</a><a data-social="youtube" href="https://www.youtube.com/@vonavilya">YouTube</a><a data-social="instagram" href="https://www.instagram.com/vonavilya/">Instagram</a></span>
+</footer>
+<script>window.TXT={"name":"Dime cómo te llamas","contact":"Deja un correo o un usuario de Telegram","typo":"Necesito un correo como nombre@mail.com o un usuario como @nombre","sending":"Enviando…","ok":"¡Gracias, {name}! Respondo en un día.","fail":"No se pudo enviar. Escribe a {mail} o inténtalo de nuevo.","subject":"Web con historia: ","kind":"Web con historia","demo":[["Ana y Marc",0],["Sofía",1],["Mamá y papá",2,"Ámsterdam"]]};window.ROOT="../../";</script>
+<script src="../../config.js"></script>
+<script src="../../yours/yours.js"></script>
+</body>
+</html>

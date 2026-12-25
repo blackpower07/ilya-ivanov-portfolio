@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Built from _build/yours.html. Edit there, then run: node _build/build.mjs -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un site sur vous : une balade, des photos et un film. Ilya Ivanov</title>
+<meta name="description" content="On marche dans Paris ou Barcelone, je filme, puis j'assemble un site sur vous : des chapitres, vos mots, des photos et un film.">
+<meta property="og:title" content="Un site sur vous : une balade, des photos et un film. Ilya Ivanov">
+<meta property="og:description" content="On marche dans Paris ou Barcelone, je filme, puis j'assemble un site sur vous : des chapitres, vos mots, des photos et un film.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ilya-ivanov-portfolio.vercel.app/media/v/pa-seine.jpg">
+<meta name="theme-color" content="#0D1312">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1312'/%3E%3Cpath d='M16 7v18' stroke='%23FF8A3D' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,250..400&family=Onest:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../yours/yours.css">
+<link rel="canonical" href="https://ilya-ivanov-portfolio.vercel.app/fr/yours/">
+<link rel="alternate" hreflang="en" href="https://ilya-ivanov-portfolio.vercel.app/yours/">
+<link rel="alternate" hreflang="ru" href="https://ilya-ivanov-portfolio.vercel.app/ru/yours/">
+<link rel="alternate" hreflang="fr" href="https://ilya-ivanov-portfolio.vercel.app/fr/yours/">
+<link rel="alternate" hreflang="es" href="https://ilya-ivanov-portfolio.vercel.app/es/yours/">
+<link rel="alternate" hreflang="x-default" href="https://ilya-ivanov-portfolio.vercel.app/yours/">
+<link rel="preload" as="image" href="../../media/v/pa-seine.jpg">
+</head>
+<body>
+<header class="bar">
+  <a class="bar__mark" href="../">Ilya Ivanov</a>
+  <nav class="bar__nav" aria-label="Langue"><a href="../../yours/" hreflang="en" lang="en" aria-label="English">EN</a><a href="../../ru/yours/" hreflang="ru" lang="ru" aria-label="Русский">RU</a><span aria-current="true">FR</span><a href="../../es/yours/" hreflang="es" lang="es" aria-label="Español">ES</a></nav>
+</header>
+
+<main>
+<!-- The visitor's own cover: names, city and date go straight onto it, into the phone below and into the form -->
+<section class="cov" id="cov">
+  <div class="cov__v" aria-hidden="true"><video class="on" poster="../../media/v/pa-seine.jpg" muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video></div>
+  <div class="cov__h"><h1>Une balade qui devient un site sur vous</h1><label for="who">Écrivez vos prénoms et voyez votre couverture</label></div>
+  <div class="cov__b">
+    <p class="stamp"><span data-d></span> <span data-c></span></p>
+    <textarea id="who" rows="1" maxlength="42" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></textarea>
+    <div class="cov__c">
+      <fieldset><legend>Où</legend>
+        <label><input type="radio" name="city" value="0" checked><span>Paris</span></label><label><input type="radio" name="city" value="1"><span>Barcelone</span></label><label><input type="radio" name="city" value="2"><span>Autre ville</span></label>
+        <input id="other" type="text" maxlength="24" placeholder="Quelle ville" aria-label="Quelle ville" autocomplete="off" hidden>
+      </fieldset>
+      <label class="cov__w"><span>Quand</span><input id="when" type="date"></label>
+      <a class="btn" href="#order">Je veux le mien</a>
+    </div>
+  </div>
+</section>
+
+<section class="in" id="in">
+  <div class="in__t">
+    <h2>Ce que vous recevez</h2>
+    <ol>
+      <li><h3>La balade</h3><p>Deux ou trois heures dans vos lieux. Ni studio ni poses : on marche et on parle.</p></li>
+      <li><h3>60 à 80 photos</h3><p>Chacune retouchée à la main, dans la même couleur que tout le récit.</p></li>
+      <li><h3>Le film</h3><p>Une ou deux minutes pour vous, et une version verticale pour les stories.</p></li>
+      <li><h3>Un site sur vous</h3><p>Des chapitres, vos mots, les photos et le film à votre propre adresse. Un an en ligne est compris.</p></li>
+    </ol>
+  </div>
+  <div class="in__p"><div class="phone" role="img" aria-label="Un exemple de site sur un téléphone"><div class="phone__s"><div class="mini" id="mini" aria-hidden="true">
+    <div class="mini__c"><img data-i="0" alt=""><p><span data-d></span></p><b data-n></b></div>
+    <div class="mini__t"><b>On est sortis prendre un café</b><p>Et on est rentrés à l'heure des réverbères.</p></div>
+    <img data-i="1" alt="">
+    <div class="mini__g"><img data-i="2" alt=""><img data-i="3" alt=""></div>
+    <blockquote>Encore un pont, et on rentre.</blockquote>
+    <div class="mini__f"><video muted loop playsinline preload="none"></video><i></i></div>
+    <div class="mini__t mini__t--end"><b>C'était ce jour-là.</b><p><span data-n></span><br><span data-c></span>, <span data-long></span></p></div>
+  </div></div></div></div>
+</section>
+
+<section class="price" id="price">
+  <div><h2>Prix</h2><p class="price__b">dès 500 €</p><p>Prise de vue, retouche, montage, textes et site. Je vous donne le montant exact après notre appel, avant de commencer.</p></div>
+  <ol>
+    <li><b>Un appel</b><span>20 minutes. Vous me dites de qui il s'agit, on choisit le parcours.</span></li>
+    <li><b>La balade</b><span>Je vous filme, vous, les rues et la lumière. Je note vos mots.</span></li>
+    <li><b>7 à 10 jours</b><span>J'assemble les chapitres, le film et le site. Une série de modifications est comprise.</span></li>
+    <li><b>Votre lien</b><span>Vous l'ouvrez en premier, puis vous l'envoyez à qui vous voulez.</span></li>
+  </ol>
+</section>
+
+<section class="order" id="order">
+  <form class="form" id="form" novalidate>
+    <h2>Dites-moi de qui parlera l'histoire</h2>
+    <p class="form__s" id="sum" hidden><span></span> <a href="#cov">Modifier</a></p>
+    <p class="form__i">Deux lignes suffisent. Je réponds sous 24 heures.</p>
+    <div class="fld"><label for="n">Votre nom</label><input id="n" name="name" autocomplete="name" maxlength="80" required aria-describedby="n-e"><p class="err" id="n-e"></p></div>
+    <div class="fld"><label for="c">E-mail ou Telegram</label><input id="c" name="contact" autocomplete="email" maxlength="120" required placeholder="nom@mail.fr ou @pseudo" aria-describedby="c-e"><p class="err" id="c-e"></p></div>
+    <div class="fld"><label for="m">Quelle journée voulez-vous garder</label><textarea id="m" name="message" rows="2" maxlength="2000" placeholder="La ville, l'occasion, ce qui compte pour vous"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="w">Website</label><input id="w" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit"><span>Envoyer</span></button>
+    <p class="form__st" role="status"></p>
+  </form>
+  <div class="faq">
+    <h2>Les questions qu'on me pose</h2>
+    <details><summary>Je ne sais pas poser</summary><p>Ce n'est pas nécessaire. La plupart du temps, on marche et on parle, et moi je filme.</p></details>
+    <details><summary>Où travaillez-vous ?</summary><p>À Paris et à Barcelone. Je viens aussi dans d'autres villes, le trajet est compté à part.</p></details>
+    <details><summary>Qui verra notre site ?</summary><p>Les personnes à qui vous envoyez le lien. Il n'apparaîtra pas dans les moteurs de recherche, sauf si vous le souhaitez.</p></details>
+    <details><summary>Et au bout d'un an ?</summary><p>Vous pouvez prolonger le site. Les photos et le film restent à vous dans tous les cas.</p></details>
+    <a class="own" href="../story/"><img src="../../media/v/pt-roca-sm.jpg" alt="" loading="lazy" width="720" height="405"><span>Le premier, je l'ai fait sur moi</span><b>Voir « Sept pays en cinq ans »</b></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a href="../">Portfolio : films et photographies</a>
+  <span><a data-social="telegram" href="https://t.me/vonavilya">Telegram</a><a data-social="youtube" href="https://www.youtube.com/@vonavilya">YouTube</a><a data-social="instagram" href="https://www.instagram.com/vonavilya/">Instagram</a></span>
+</footer>
+<script>window.TXT={"name":"Dites-moi comment vous appeler","contact":"Laissez un e-mail ou un pseudo Telegram","typo":"Il faut un e-mail du type nom@mail.fr ou un pseudo du type @pseudo","sending":"Envoi…","ok":"Merci, {name} ! Je réponds sous 24 heures.","fail":"L'envoi n'a pas marché. Écrivez à {mail} ou réessayez.","subject":"Site-récit : ","kind":"Site-récit","demo":[["Anna et Marc",0],["Sofia",1],["Papa et maman",2,"Amsterdam"]]};window.ROOT="../../";</script>
+<script src="../../config.js"></script>
+<script src="../../yours/yours.js"></script>
+</body>
+</html>

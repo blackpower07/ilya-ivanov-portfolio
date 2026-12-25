@@ -1,0 +1,338 @@
+<!doctype html>
+<!-- Built from _build/page.html. Edit there, then run: node _build/build.mjs -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilya Ivanov : vidéaste, monteur et photographe</title>
+<meta name="description" content="Ilya Ivanov tourne et monte des vidéos YouTube et des reels, fait des portraits et crée des sites-récits. Basé à Barcelone et à Paris, il travaille dans toute l'Europe.">
+<meta property="og:title" content="Ilya Ivanov : vidéaste, monteur et photographe">
+<meta property="og:description" content="Vidéos, reels, portraits et sites-récits, tournés et montés par une seule personne.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ilya-ivanov-portfolio.vercel.app/media/share.jpg">
+<meta name="theme-color" content="#EFEBE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23121110'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ECEAE5'/%3E%3Ccircle cx='16' cy='7.5' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='8.6' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='23.4' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://ilya-ivanov-portfolio.vercel.app/fr/">
+<link rel="alternate" hreflang="en" href="https://ilya-ivanov-portfolio.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://ilya-ivanov-portfolio.vercel.app/ru/">
+<link rel="alternate" hreflang="fr" href="https://ilya-ivanov-portfolio.vercel.app/fr/">
+<link rel="alternate" hreflang="es" href="https://ilya-ivanov-portfolio.vercel.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://ilya-ivanov-portfolio.vercel.app/">
+<link rel="preload" as="image" href="../media/v/mn-gold-sm.jpg">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top" id="top">
+  <div class="wrap top__row">
+    <a class="mark" href="#main" aria-label="Ilya Ivanov, retour en haut">Ilya Ivanov</a>
+    <nav class="nav" aria-label="Sections">
+      <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="fnav"><i></i><i></i></button>
+      <div class="fnav" id="fnav">
+        <a href="#films" data-sec="films">Films</a>
+        <a href="#editing" data-sec="editing">Montage</a>
+        <a href="#photos" data-sec="photos sheet">Photos</a>
+        <a href="story/">Story site</a>
+        <a href="#about" data-sec="about">À propos</a>
+        <ul class="fnav__langs"><li><a class="langs__item" href=".././" hreflang="en" lang="en" aria-label="English"><span>English</span><span class="mono">EN</span></a></li><li><a class="langs__item" href="../ru/" hreflang="ru" lang="ru" aria-label="Русский"><span>Русский</span><span class="mono">RU</span></a></li><li><span class="langs__item is-current" aria-current="true"><span>Français</span><span class="mono">FR</span></span></li><li><a class="langs__item" href="../es/" hreflang="es" lang="es" aria-label="Español"><span>Español</span><span class="mono">ES</span></a></li></ul>
+      </div>
+      <div class="langs" id="langs">
+        <button class="langs__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langsMenu" aria-label="Langue: FR"><span class="mono">FR</span></button>
+        <ul class="langs__menu" id="langsMenu"><li><a class="langs__item" href=".././" hreflang="en" lang="en" aria-label="English"><span>English</span><span class="mono">EN</span></a></li><li><a class="langs__item" href="../ru/" hreflang="ru" lang="ru" aria-label="Русский"><span>Русский</span><span class="mono">RU</span></a></li><li><span class="langs__item is-current" aria-current="true"><span>Français</span><span class="mono">FR</span></span></li><li><a class="langs__item" href="../es/" hreflang="es" lang="es" aria-label="Español"><span>Español</span><span class="mono">ES</span></a></li></ul>
+      </div>
+      <a class="cta" href="#contact" aria-label="Parler d'un projet"><span class="cta__vf" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cta__rec" aria-hidden="true"></span><span class="cta__lbl" aria-hidden="true"><span class="cta__a">Parler d'un projet</span><span class="cta__b"><b class="mono">REC</b> <span class="mono cta__tc">00:00:00</span></span></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero: the name stands behind a film that runs from reel to reel (film.js) -->
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="hero__name">
+      <span class="hero__l1">Ilya</span>
+      <span class="hero__l2">Ivanov</span>
+      <span class="sr">, vidéaste et monteur</span>
+    </h1>
+    <div class="stage" id="stage" aria-label="Une pellicule avec mon travail. Survolez une image pour l'arrêter, faites défiler ou glisser pour la rembobiner, cliquez pour ouvrir le projet."></div>
+    <ul class="stage__fallback" id="fallback" aria-hidden="true"></ul>
+
+    <div class="wrap hero__foot">
+      <p class="hero__lede">Je filme, je monte et je photographie en Europe, entre Barcelone et Paris. Vidéos YouTube, reels et portraits : tournage, montage et couleur, de la même main.</p>
+      <button class="now" id="now" type="button" aria-live="polite">
+        <span class="now__num mono" id="nowNum">01 / 08</span>
+        <span class="now__title" id="nowTitle">Le Monténégro, de la mer aux sommets</span>
+        <span class="now__meta mono" id="nowMeta">Film de voyage · Monténégro</span>
+      </button>
+      <div class="hero__ctl">
+        <p class="wind mono" id="wind"><svg viewBox="0 0 16 24" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="7"/><path d="M8 6v4"/></svg>Faites défiler sur la pellicule</p>
+        <div class="scrub" role="group" aria-label="Commandes de la pellicule">
+          <button class="scrub__btn" type="button" data-scrub="-1" aria-label="Rembobiner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="scrub__btn" type="button" id="scrubPause" aria-label="Arrêter la pellicule" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <button class="scrub__btn" type="button" data-scrub="1" aria-label="Avancer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Films: every card is a short cut of its film (app.js) -->
+  <section class="films" id="films" aria-labelledby="films-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="films-title" class="sec-title">Films choisis</h2>
+        <p class="sec-note"><span class="on-hover">Glissez sur une image pour parcourir ses plans. Cliquez pour la voir en grand.</span><span class="on-touch">Touchez un film pour le voir en grand.</span></p>
+      </div>
+      <div class="reels" id="reels"></div>
+    </div>
+  </section>
+
+  <!-- 3. Editing: seven sunsets cut on the sun, the scroll is the playhead (cut.js) -->
+  <section class="cut" id="editing" aria-labelledby="cut-title">
+    <div class="cut__pin" id="cutPin">
+      <div class="cut__view" id="cutView">
+        <div class="cut__shots" id="cutShots"></div>
+        <svg class="cut__ring" id="cutRing" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="44"/><path d="M0-58V-50M0 50V58M-58 0H-50M50 0H58"/></svg>
+        <span class="cut__wipe" id="cutWipe" aria-hidden="true"></span>
+        <div class="cut__cap" id="cutCap">
+          <div class="cut__intro">
+            <h2 id="cut-title" class="cut__big">Voilà le montage. <span>Suivez le soleil.</span></h2>
+            <p>Faites défiler : le pays change, le soleil ne bouge pas.</p>
+          </div>
+          <p class="cut__place" id="cutPlace" aria-hidden="true" data-raw="Tel que sorti de la caméra : ça tremble, et le soleil n'est jamais au même endroit."><b></b><span class="mono"></span><span class="cut__note"></span></p>
+          <div class="cut__end" id="cutEnd">
+            <h3 class="cut__big">Sept couchants, six&nbsp;coupes, un&nbsp;seul&nbsp;soleil.</h3>
+            <div>
+              <p>La meilleure coupe est celle que personne ne remarque. J'ai appris à la faire sur ma propre chaîne YouTube, et maintenant je monte aussi pour les autres.</p>
+              <a class="cut__go" href="#contact" data-pick="Montage d'images">M'envoyer vos images<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cut__desk">
+        <div class="cut__bar">
+          <button class="cut__play" type="button" id="cutPlay" aria-label="Lancer le montage" data-stop="Arrêter le montage"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M9 6v12M15 6v12"/></svg></button>
+          <span class="cut__tc mono" id="cutTc" aria-hidden="true">00:00:00:00</span>
+          <button class="cut__sw" type="button" id="cutRaw" role="switch" aria-checked="true" aria-label="Monté"><span>Brut</span><span>Monté</span></button>
+          <button class="cut__snd" type="button" id="cutSnd" aria-pressed="false" aria-label="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg><span class="cut__lv" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cut__sndt">Son</span></button>
+        </div>
+        <div class="cut__tl">
+          <div class="cut__heads" aria-hidden="true">
+            <span></span>
+            <span data-l="titles"><svg viewBox="0 0 16 16"><path d="M3 4V3h10v1M8 3v10M6 13h4"/></svg><b>Titres</b></span>
+            <span data-l="picture"><svg viewBox="0 0 16 16"><path d="M2 3.5h12v9H2zM5 3.5v9M11 3.5v9"/></svg><b>Image</b></span>
+            <span data-l="sun"><svg viewBox="0 0 16 16"><path d="M8 3.2 12.8 8 8 12.8 3.2 8z"/></svg><b>Soleil</b></span>
+            <span data-l="sound"><svg viewBox="0 0 16 16"><path d="M2.5 7v2M5.2 4.5v7M8 2.5v11M10.8 5v6M13.5 7v2"/></svg><b>Son</b></span>
+          </div>
+          <div class="cut__win" id="cutTl">
+            <div class="cut__lanes" id="cutLanes">
+              <div class="cut__ruler" id="cutRuler" aria-hidden="true"></div>
+              <div class="cut__titles" id="cutTitles" aria-hidden="true"></div>
+              <ol class="cut__track" id="cutTrack">
+                <li><button type="button" data-date="02.04.2023" data-file="DSCF2518" data-lane="sun" data-note="Un seul point à l'écran pour tous les soleils.">Londres</button></li>
+                <li><button type="button" data-date="03.08.2023" data-file="DSCF5404" data-lane="sound" data-note="Le son arrive avant l'image.">Antalya</button></li>
+                <li><button type="button" data-date="31.05.2023" data-file="DSCF4031" data-lane="picture" data-note="Filmé à la main, stabilisé au montage.">Vilnius</button></li>
+                <li><button type="button" data-date="15.02.2023" data-file="DSCF0399" data-lane="picture" data-note="Chaque plan est plus court que le précédent.">Porto</button></li>
+                <li><button type="button" data-date="14.07.2025" data-file="DSCF5991" data-lane="picture" data-note="Une seule couleur pour les sept lieux.">Erevan</button></li>
+                <li><button type="button" data-date="16.09.2025" data-file="DSCF9307" data-lane="titles" data-note="Le titre ne bouge pas, vos yeux non plus.">Monténégro</button></li>
+                <li><button type="button" data-date="10.07.2025" data-file="DSCF5841" data-lane="" data-note="Six coupes. Vous les avez vues ?">Batoumi</button></li>
+              </ol>
+              <svg class="cut__keys" id="cutKeys" aria-hidden="true" preserveAspectRatio="none"></svg>
+              <div class="cut__wave" aria-hidden="true"><svg id="cutWave" preserveAspectRatio="none"></svg><svg id="cutLit" preserveAspectRatio="none"></svg></div>
+            </div>
+            <span class="cut__head" id="cutHead" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Photos: one day made of four years, hung on a line by the hour (day.js) -->
+  <section class="day" id="photos" aria-labelledby="day-title">
+    <div class="day__stage" id="dayStage">
+      <div class="day__light" id="dayLight" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="day__clock" id="dayClock" aria-hidden="true"><i></i><i></i><b>:</b><i></i><i></i></div>
+      <div class="day__track" id="dayTrack">
+        <svg class="cord" id="dayCord" aria-hidden="true"><path/></svg>
+        <div class="day__intro">
+          <h2 id="day-title" class="sec-title">Un&nbsp;jour&nbsp;fait de&nbsp;quatre&nbsp;années</h2>
+          <p>Chaque photo est accrochée à l'heure où elle a été prise. Les lieux et les années changent, la lumière s'accorde.</p>
+          <span class="day__hint mono" aria-hidden="true"><i></i>Défilez ou faites glisser</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact sheet: film on a light table, and a loupe (sheet.js) -->
+  <section class="stills" id="sheet" aria-labelledby="sheet-title">
+    <div class="wrap sheet">
+      <div class="sheet__l">
+        <h2 id="sheet-title" class="sec-title">Planche-contact</h2>
+        <p class="sheet__note"><span class="on-hover">D'autres images, toutes prises au Fujifilm. Elles se révèlent sous la loupe, un clic en ouvre une.</span><span class="on-touch">D'autres images, toutes prises au Fujifilm. Déplacez la loupe et elles se révèlent. Touchez-en une pour l'ouvrir.</span></p>
+        <p class="sheet__now" id="sheetNow" aria-hidden="true"><b></b><span class="mono"></span></p>
+      </div>
+      <div class="sheet__r">
+        <div class="table" id="table">
+          <div class="table__film" id="tableFilm"></div>
+          <div class="lens" id="lens" aria-hidden="true"><div class="lens__in" id="lensIn"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. The way in to the story site: you fly through the seven (ui.js; the site itself is _build/story.html) -->
+  <section class="gate" id="gate">
+    <a class="gate__pin" href="story/">
+      <video class="gate__v" poster="../media/v/pt-roca.jpg" data-src="../media/v/pt-roca.mp4" data-xl="../media/v/pt-roca-xl.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <canvas class="gate__mask" id="gateMask" aria-hidden="true"></canvas>
+      <span class="gate__in">
+        <span class="gate__t" role="heading" aria-level="2">Sept pays en&nbsp;cinq&nbsp;ans</span>
+        <span class="gate__s"><span>Mon histoire, racontée par un site. J'en fais aussi sur d'autres personnes.</span><span class="gate__go">Ouvrir l'histoire<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 7. About, services, the way we work -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about__grid">
+        <figure class="about__photo"><img src="../media/s/rome.jpg" srcset="../media/s/m/rome.jpg 900w, ../media/s/rome.jpg 1700w" sizes="(max-width: 600px) 100vw, 42vw" alt="Ilya Ivanov au coucher du soleil, au-dessus des toits de Rome" loading="lazy" width="1700" height="2198"></figure>
+        <div class="about__text">
+          <h2 id="about-title" class="sec-title">Bonjour, moi&nbsp;c'est&nbsp;Ilya</h2>
+          <p class="about__lead">J'ai commencé avec ma propre chaîne : je me filmais, je montais chaque vidéo et je cherchais pourquoi les gens partent à la troisième minute.</p>
+          <p class="about__p">Maintenant je fais la même chose pour les autres. Je filme, je monte et je photographie moi-même, du premier appel au dernier fichier.</p>
+          <dl class="facts">
+            <div><dt class="mono">Basé à</dt><dd>Barcelone et Paris</dd></div>
+            <div><dt class="mono">Appareil</dt><dd>Fujifilm</dd></div>
+            <div><dt class="mono">Montage et couleur</dt><dd>DaVinci Resolve</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="svc" id="services">
+        <div class="svc__head"><h3 class="svc__title">Ce que je fais</h3><p class="sec-note">Je donne un prix après un court appel : il dépend de la durée, des jours de tournage et du délai.</p></div>
+        <ul class="svc__list" id="svcList">
+          <li><a href="#contact" data-pick="Vidéo YouTube"><span class="svc__t">Vidéo YouTube, de A à Z</span><span class="svc__s">Structure, tournage, montage, titres, musique et miniature.</span></a></li>
+          <li><a href="#contact" data-pick="Reels et Shorts"><span class="svc__t">Reels et Shorts</span><span class="svc__s">Tirés de votre longue vidéo ou tournés de zéro, avec sous-titres.</span></a></li>
+          <li><a href="#contact" data-pick="Séance photo"><span class="svc__t">Séances photo</span><span class="svc__s">Portraits, balades en ville, couples. Chaque image choisie est étalonnée.</span></a></li>
+          <li><a href="#contact" data-pick="Montage d'images"><span class="svc__t">Montage de vos images</span><span class="svc__s">Vous envoyez les fichiers et recevez un film fini.</span></a></li>
+          <li><a href="yours/"><span class="svc__t">Story site</span><span class="svc__s">Une balade, des photos, un film court et un site qui raconte votre histoire.</span></a></li>
+        </ul>
+        <ol class="steps" aria-label="Comment on travaille">
+          <li><span class="mono">Aujourd'hui</span><b>Vous écrivez deux lignes</b></li>
+          <li><span class="mono">Sous 24 heures</span><b>On se parle vingt minutes</b></li>
+          <li><span class="mono">Jour du tournage</span><b>Je filme, ou vous envoyez vos fichiers</b></li>
+          <li><span class="mono">Livraison</span><b>Première version et deux tours de corrections</b></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <h2 id="contact-title" class="sec-title">Parlez-moi du projet</h2>
+        <p>Quelques lignes suffisent. Je réponds sous 24 heures et je propose un horaire pour un appel.</p>
+        <div class="contact__alt"><span>Ou écrivez-moi directement :</span><div class="mailpill"><a class="mailpill__addr" id="mailLink" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a><button class="mailpill__copy" type="button" id="copyMail" data-copied="Copié" aria-label="Copier l'adresse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div></div>
+      </div>
+
+      <form class="form" id="briefForm" novalidate>
+        <div class="field">
+          <label for="f-name">Votre nom</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <p class="field__err" id="f-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-contact">E-mail ou Telegram</label>
+          <input id="f-contact" name="contact" type="text" autocomplete="email" required maxlength="120" placeholder="nom@mail.fr ou @pseudo">
+          <p class="field__err" id="f-contact-err"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Ce qu'il vous faut</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="services" value="Vidéo YouTube"><span>Vidéo YouTube</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Reels et Shorts"><span>Reels et Shorts</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Séance photo"><span>Séance photo</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Montage d'images"><span>Montage de vos images</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Budget</legend>
+          <div class="chips"><label class="chip chip--radio"><input type="radio" name="budget" value="" checked><span>Je ne sais pas encore</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="Moins de 300 €"><span>Moins de 300 €</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="300–800 €"><span>300–800 €</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="800–2 000 €"><span>800–2 000 €</span></label><label class="chip chip--radio"><input type="radio" name="budget" value="Plus de 2 000 €"><span>Plus de 2 000 €</span></label></div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Délai</legend>
+          <div class="chips"><label class="chip chip--radio"><input type="radio" name="deadline" value="" checked><span>Rien ne presse</span></label><label class="chip chip--radio"><input type="radio" name="deadline" value="D'ici une semaine"><span>D'ici une semaine</span></label><label class="chip chip--radio"><input type="radio" name="deadline" value="Ce mois-ci"><span>Ce mois-ci</span></label><label class="chip chip--radio"><input type="radio" name="deadline" value="Dans 1 à 3 mois"><span>Dans 1 à 3 mois</span></label></div>
+        </fieldset>
+        <div class="field">
+          <label for="f-msg">Le projet</label>
+          <textarea id="f-msg" name="message" rows="4" maxlength="2000" placeholder="Ce qu'on tourne, pour quelle plateforme, des exemples qui vous plaisent"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Site web</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="form__foot">
+          <button class="btn btn--send" type="submit" id="submitBtn"><span>Envoyer la demande</span><i class="btn__circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot__links" aria-label="Contacts">
+      <a class="link" id="footMail" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a>
+      <a class="link" id="footTg" data-social="telegram" href="https://t.me/vonavilya" target="_blank" rel="noopener">Telegram</a>
+      <a class="link" id="footYt" data-social="youtube" href="https://www.youtube.com/@vonavilya" target="_blank" rel="noopener">YouTube</a>
+      <a class="link" id="footIg" data-social="instagram" href="https://www.instagram.com/vonavilya/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p class="foot__word" aria-hidden="true">Ilya Ivanov</p>
+    <p class="foot__copy mono"><span>IVANOV 400</span><span>Barcelone · Paris · <span id="year"></span></span></p>
+  </div>
+</footer>
+
+<!-- Project viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+  <div class="viewer__bar">
+    <span class="mono" id="vNum"></span>
+    <span class="viewer__marks" id="vMarks" aria-hidden="true"></span>
+    <span class="viewer__ctl">
+      <button class="scrub__btn viewer__btn" type="button" id="vPause" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <button class="scrub__btn viewer__btn" type="button" id="vClose" aria-label="Fermer le projet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </span>
+  </div>
+  <div class="viewer__stage" id="vStage"></div>
+  <div class="viewer__info">
+    <div>
+      <h2 class="viewer__title" id="vTitle"></h2>
+      <p class="mono viewer__meta" id="vMeta"></p>
+    </div>
+    <p class="viewer__desc" id="vDesc"></p>
+    <div class="viewer__nav">
+      <button class="btn btn--ghost" type="button" id="vPrev">Projet précédent</button>
+      <button class="btn btn--ghost" type="button" id="vNext">Projet suivant</button>
+    </div>
+  </div>
+</div>
+
+<script>window.ROOT = "../"; window.L10N = {"openNow":"Ouvrir le projet affiché sur la pellicule","play":"Lancer la pellicule","pause":"Arrêter la pellicule","open":"Ouvrir le projet","photo":"photo","errName":"Dites-moi comment vous appeler","errContact":"Laissez un e-mail ou un pseudo Telegram","errTypo":"On dirait une faute de frappe : il faut un e-mail du type nom@mail.fr ou un pseudo du type @pseudo","sending":"Envoi…","send":"Envoyer la demande","got":"Bien reçu.","fail":"L'envoi n'a pas marché. Écrivez à \u003ca class=\"link\" href=\"mailto:{mail}\">{mail}\u003c/a> ou réessayez.","subject":"Demande depuis le site : ","sentTitle":"Demande reçue !","sentText":"Merci, {name}. Je réponds sous 24 heures et je propose un horaire pour un appel.","again":"En envoyer une autre"};</script>
+<script src="../config.js"></script>
+<script src="../projects.js"></script>
+<script src="../app.js"></script>
+<script src="../cut.js"></script>
+<script src="../day.js"></script>
+<script src="../sheet.js"></script>
+<script src="../ui.js"></script>
+<script type="module" src="../film.js"></script>
+</body>
+</html>

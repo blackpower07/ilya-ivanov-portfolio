@@ -6,9 +6,9 @@ window.SITE = {
   formEndpoint: "https://script.google.com/macros/s/AKfycbzy4y8NfIW2TPwqbN1mqhoRXwcgIB0lRfE7bfA2RdPbF6IRMuDpehWI4X3QMgTzAkcN/exec",
 
   email: "vonavilya@gmail.com",
-  telegram: "https://t.me/",               // ← https://t.me/твой_ник
-  youtube: "https://www.youtube.com/",     // ← ссылка на канал
-  instagram: "https://www.instagram.com/", // ← ссылка на профиль
+  telegram: "https://t.me/vonavilya",
+  youtube: "https://www.youtube.com/@vonavilya",
+  instagram: "https://www.instagram.com/vonavilya/",
 
   // Подпись на краю плёнки, как «KODAK 400»
   filmStock: "IVANOV 400",

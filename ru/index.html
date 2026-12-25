@@ -1,22 +1,28 @@
 <!doctype html>
+<!-- Built from _build/page.html. Edit there, then run: node _build/build.mjs -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Илья Иванов: съёмка и монтаж видео</title>
-<meta name="description" content="Илья Иванов снимает и монтирует YouTube-ролики, рилсы и шортсы, делает портреты. Барселона и Париж, работаю по всей Европе.">
-<meta property="og:title" content="Илья Иванов: съёмка и монтаж видео">
-<meta property="og:description" content="YouTube-ролики, рилсы, шортсы и портреты: снимает и монтирует один человек.">
+<title>Илья Иванов: видео, монтаж и фото</title>
+<meta name="description" content="Илья Иванов снимает и монтирует YouTube-ролики и рилсы, делает портреты и сайты-истории. Живёт между Барселоной и Парижем, работает по всей Европе.">
+<meta property="og:title" content="Илья Иванов: видео, монтаж и фото">
+<meta property="og:description" content="Видео, рилсы, портреты и сайты-истории: съёмка и монтаж в одних руках.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../media/share.jpg">
-<meta name="theme-color" content="#ECEAE5">
+<meta property="og:image" content="https://ilya-ivanov-portfolio.vercel.app/media/share.jpg">
+<meta name="theme-color" content="#EFEBE3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23121110'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ECEAE5'/%3E%3Ccircle cx='16' cy='7.5' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='8.6' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3Ccircle cx='23.4' cy='20.3' r='3.4' fill='%23ECEAE5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<link rel="alternate" hreflang="en" href="../">
-<link rel="preload" as="image" href="../media/v/seven-sm.jpg">
+<link rel="canonical" href="https://ilya-ivanov-portfolio.vercel.app/ru/">
+<link rel="alternate" hreflang="en" href="https://ilya-ivanov-portfolio.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://ilya-ivanov-portfolio.vercel.app/ru/">
+<link rel="alternate" hreflang="fr" href="https://ilya-ivanov-portfolio.vercel.app/fr/">
+<link rel="alternate" hreflang="es" href="https://ilya-ivanov-portfolio.vercel.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://ilya-ivanov-portfolio.vercel.app/">
+<link rel="preload" as="image" href="../media/v/mn-gold-sm.jpg">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -31,235 +37,207 @@
   <div class="wrap top__row">
     <a class="mark" href="#main" aria-label="Илья Иванов, наверх">Илья Иванов</a>
     <nav class="nav" aria-label="Разделы">
+      <button class="menu" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="fnav"><i></i><i></i></button>
       <div class="fnav" id="fnav">
         <a href="#films" data-sec="films">Фильмы</a>
-        <a href="#stills" data-sec="stills">Фото</a>
+        <a href="#editing" data-sec="editing">Монтаж</a>
+        <a href="#photos" data-sec="photos sheet">Фото</a>
+        <a href="story/">Сайт-история</a>
         <a href="#about" data-sec="about">Обо мне</a>
-        <a href="#services" data-sec="services">Услуги</a>
+        <ul class="fnav__langs"><li><a class="langs__item" href=".././" hreflang="en" lang="en" aria-label="English"><span>English</span><span class="mono">EN</span></a></li><li><span class="langs__item is-current" aria-current="true"><span>Русский</span><span class="mono">RU</span></span></li><li><a class="langs__item" href="../fr/" hreflang="fr" lang="fr" aria-label="Français"><span>Français</span><span class="mono">FR</span></a></li><li><a class="langs__item" href="../es/" hreflang="es" lang="es" aria-label="Español"><span>Español</span><span class="mono">ES</span></a></li></ul>
       </div>
       <div class="langs" id="langs">
-        <button class="langs__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langsMenu" aria-label="Язык: RU"><span class="mono">RU</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
-        <ul class="langs__menu" id="langsMenu">
-          <li><a class="langs__item" href="../" hreflang="en" lang="en"><span>English</span><span class="mono">EN</span></a></li><li><span class="langs__item is-current" aria-current="true"><span>Русский</span><span class="mono">RU</span></span></li><li><span class="langs__item is-soon" lang="fr"><span>Français</span><span class="mono">скоро</span></span></li><li><span class="langs__item is-soon" lang="es"><span>Español</span><span class="mono">скоро</span></span></li>
-        </ul>
+        <button class="langs__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langsMenu" aria-label="Язык: RU"><span class="mono">RU</span></button>
+        <ul class="langs__menu" id="langsMenu"><li><a class="langs__item" href=".././" hreflang="en" lang="en" aria-label="English"><span>English</span><span class="mono">EN</span></a></li><li><span class="langs__item is-current" aria-current="true"><span>Русский</span><span class="mono">RU</span></span></li><li><a class="langs__item" href="../fr/" hreflang="fr" lang="fr" aria-label="Français"><span>Français</span><span class="mono">FR</span></a></li><li><a class="langs__item" href="../es/" hreflang="es" lang="es" aria-label="Español"><span>Español</span><span class="mono">ES</span></a></li></ul>
       </div>
-      <a class="cta" href="#contact" aria-label="Начать проект"><span class="cta__dot" aria-hidden="true"></span><span class="cta__win" aria-hidden="true"><span class="cta__track"><span>Начать проект</span><span>Давайте снимать</span><span>Начать проект</span><span>Давайте снимать</span></span></span></a>
+      <a class="cta" href="#contact" aria-label="Начать проект"><span class="cta__vf" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cta__rec" aria-hidden="true"></span><span class="cta__lbl" aria-hidden="true"><span class="cta__a">Начать проект</span><span class="cta__b"><b class="mono">REC</b> <span class="mono cta__tc">00:00:00</span></span></span></a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- 1. Hero: the name, and a film running from reel to reel -->
+  <!-- 1. Hero: the name stands behind a film that runs from reel to reel (film.js) -->
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title" class="hero__name">
       <span class="hero__l1">Илья</span>
       <span class="hero__l2">Иванов</span>
       <span class="sr">, режиссёр и монтажёр</span>
     </h1>
-    <div class="stage" id="stage" aria-label="Плёнка с моими работами. Наведите на кадр, чтобы остановить плёнку, тяните вбок, чтобы перемотать, нажмите, чтобы открыть проект."></div>
+    <div class="stage" id="stage" aria-label="Плёнка с моими работами. Наведите на кадр, чтобы остановить её, крутите колёсико или тяните, чтобы перемотать, нажмите, чтобы открыть проект."></div>
     <ul class="stage__fallback" id="fallback" aria-hidden="true"></ul>
 
     <div class="wrap hero__foot">
       <p class="hero__lede">Снимаю, монтирую и фотографирую в Европе, между Барселоной и Парижем. YouTube-ролики, рилсы и портреты: съёмка, монтаж и цвет в одних руках.</p>
       <button class="now" id="now" type="button" aria-live="polite">
-        <span class="now__num mono" id="nowNum">01 / 07</span>
-        <span class="now__title" id="nowTitle">Семь ошибок</span>
-        <span class="now__meta mono" id="nowMeta">YouTube-ролик · Франция</span>
+        <span class="now__num mono" id="nowNum">01 / 08</span>
+        <span class="now__title" id="nowTitle">Черногория: от моря до вершин</span>
+        <span class="now__meta mono" id="nowMeta">Тревел-фильм · Черногория</span>
       </button>
-      <div class="scrub" role="group" aria-label="Управление плёнкой">
-        <button class="scrub__btn" type="button" data-scrub="-1" aria-label="Перемотать назад">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <button class="scrub__btn" type="button" id="scrubPause" aria-label="Остановить плёнку" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 6v12M15 6v12"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5l11 7-11 7z"/></svg>
-        </button>
-        <button class="scrub__btn" type="button" data-scrub="1" aria-label="Перемотать вперёд">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+      <div class="hero__ctl">
+        <p class="wind mono" id="wind"><svg viewBox="0 0 16 24" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="7"/><path d="M8 6v4"/></svg>Крутите колёсико над плёнкой</p>
+        <div class="scrub" role="group" aria-label="Управление плёнкой">
+          <button class="scrub__btn" type="button" data-scrub="-1" aria-label="Перемотать назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="scrub__btn" type="button" id="scrubPause" aria-label="Остановить плёнку" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <button class="scrub__btn" type="button" data-scrub="1" aria-label="Перемотать вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Approach -->
-  <section class="approach" id="approach" aria-labelledby="approach-title">
-    <div class="wrap">
-      <h2 id="approach-title" class="statement">Я учился монтажу на своём YouTube-канале: разбирался, почему зритель уходит на третьей минуте. <span class="dim">Теперь монтирую для других.</span></h2>
-      <!-- How I edit, drawn as an editing timeline: V2 titles, V1 picture, A1 sound, OUT the shorts exported from it -->
-      <div class="tl" id="tl" aria-hidden="true">
-        <div class="tl__ruler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
-        <div class="tl__row" data-lane="v2"><span class="tl__head"><b>V2</b>Титры</span>
-          <div class="tl__lane">
-            <span class="tc tc--title" style="--x:3%;--w:16%">Почему уходят</span>
-            <span class="tc tc--title" style="--x:34%;--w:12%">Глава 1</span>
-            <span class="tc tc--title" style="--x:61%;--w:12%">Глава 2</span>
-            <span class="tc tc--title" style="--x:84%;--w:13%">Подписка</span>
-          </div>
-        </div>
-        <div class="tl__row" data-lane="v1"><span class="tl__head"><b>V1</b>Картинка</span>
-          <div class="tl__lane">
-            <span class="tc tc--pic" style="--x:0%;--w:14%;--img:url(../media/v/seven-sm.jpg)"></span>
-            <span class="tc tc--pic" style="--x:14.4%;--w:8%;--img:url(../media/v/park-sm.jpg)"></span>
-            <span class="tc tc--pic" style="--x:22.8%;--w:17%;--img:url(../media/v/terrace-sm.jpg)"></span>
-            <span class="tc tc--pic" style="--x:40.2%;--w:7%;--img:url(../media/v/church-sm.jpg)"></span>
-            <span class="tc tc--pic" style="--x:47.6%;--w:15%;--img:url(../media/v/home-sm.jpg)"></span>
-            <span class="tc tc--pic" style="--x:63%;--w:9%;--img:url(../media/v/eiffel-sm.jpg)"></span>
-            <span class="tc tc--pic" style="--x:72.4%;--w:14%;--img:url(../media/v/seine-sm.jpg)"></span>
-            <span class="tc tc--pic" style="--x:86.8%;--w:13.2%;--img:url(../media/v/willow-sm.jpg)"></span>
-          </div>
-        </div>
-        <div class="tl__row" data-lane="a1"><span class="tl__head"><b>A1</b>Звук</span>
-          <div class="tl__lane"><span class="tc tc--wave" style="--x:0%;--w:100%"><svg class="wave" preserveAspectRatio="none" viewBox="0 0 400 40"></svg></span></div>
-        </div>
-        <div class="tl__row" data-lane="out"><span class="tl__head"><b>OUT</b>Шортсы</span>
-          <div class="tl__lane">
-            <span class="tc tc--out" style="--x:6%;--w:12%">Шортс 1</span>
-            <span class="tc tc--out" style="--x:38%;--w:14%">Шортс 2</span>
-            <span class="tc tc--out" style="--x:70%;--w:11%">Шортс 3</span>
-          </div>
-        </div>
-        <span class="tl__head-line"><i class="tl__tc mono" id="tlTc">00:00:00</i></span>
-      </div>
-      <ol class="rules2">
-        <li data-lane="v1"><span class="key mono">V1 · Картинка</span><h3>Сначала темп</h3><p>Каждая склейка должна работать. Если кадр не двигает историю, он уходит, каким бы красивым ни был.</p></li>
-        <li data-lane="v2"><span class="key mono">V2 · Титры</span><h3>Сделано для телефона</h3><p>Титры читаются на маленьком экране, а кадр переживает кроп в 9:16.</p></li>
-        <li data-lane="a1"><span class="key mono">A1 · Звук</span><h3>Звук важнее лоска</h3><p>Мягкий кадр зритель простит, плохой звук — никогда. Голос чистый, музыка под словами, а не поверх них.</p></li>
-        <li data-lane="out"><span class="key mono">OUT · Шортсы</span><h3>Одна съёмка, много роликов</h3><p>Вместе с длинным видео вы получаете нарезку шортсов, и один съёмочный день работает неделями.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 3. Films -->
+  <!-- 2. Films: every card is a short cut of its film (app.js) -->
   <section class="films" id="films" aria-labelledby="films-title">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="films-title" class="sec-title">Избранные работы</h2>
-        <p class="sec-note">YouTube-ролики, влоги, шортсы и рилсы. Нажмите на ролик, чтобы посмотреть крупнее.</p>
+        <p class="sec-note"><span class="on-hover">Ведите мышью по картинке, и кадры сменятся. Клик откроет фильм крупно.</span><span class="on-touch">Нажмите на фильм, чтобы открыть его крупно.</span></p>
       </div>
       <div class="reels" id="reels"></div>
     </div>
   </section>
 
-  <!-- 4. Stills: a contact sheet and a loupe -->
-  <section class="stills" id="stills" aria-labelledby="stills-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="stills-title" class="sec-title">Контактный лист</h2>
-        <p class="sec-note">Портреты и прогулки по городу. Наведите на кадр, чтобы рассмотреть, нажмите, чтобы открыть.</p>
+  <!-- 3. Editing: seven sunsets cut on the sun, the scroll is the playhead (cut.js) -->
+  <section class="cut" id="editing" aria-labelledby="cut-title">
+    <div class="cut__pin" id="cutPin">
+      <div class="cut__view" id="cutView">
+        <div class="cut__shots" id="cutShots"></div>
+        <svg class="cut__ring" id="cutRing" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="44"/><path d="M0-58V-50M0 50V58M-58 0H-50M50 0H58"/></svg>
+        <span class="cut__wipe" id="cutWipe" aria-hidden="true"></span>
+        <div class="cut__cap" id="cutCap">
+          <div class="cut__intro">
+            <h2 id="cut-title" class="cut__big">Это монтаж. <span>Следите за солнцем.</span></h2>
+            <p>Листайте: страна меняется, а солнце стоит на месте.</p>
+          </div>
+          <p class="cut__place" id="cutPlace" aria-hidden="true" data-raw="Прямо с камеры: картинка трясётся, а солнце каждый раз в новом месте."><b></b><span class="mono"></span><span class="cut__note"></span></p>
+          <div class="cut__end" id="cutEnd">
+            <h3 class="cut__big">Семь закатов, шесть склеек, одно солнце.</h3>
+            <div>
+              <p>Лучшая склейка та, которую никто не заметил. Я научился делать такие на своём YouTube-канале, а теперь монтирую и для других.</p>
+              <a class="cut__go" href="#contact" data-pick="Монтаж материала">Отправить мне материал<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="sheet">
-        <div class="sheet__film" id="sheet"></div>
-        <button class="loupe" id="loupe" type="button" aria-label="Открыть фото">
-          <img id="loupeImg" alt="" width="1600" height="1066">
-          <span class="loupe__tag mono" id="loupeTag"></span>
-        </button>
+      <div class="cut__desk">
+        <div class="cut__bar">
+          <button class="cut__play" type="button" id="cutPlay" aria-label="Запустить монтаж" data-stop="Остановить монтаж"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M9 6v12M15 6v12"/></svg></button>
+          <span class="cut__tc mono" id="cutTc" aria-hidden="true">00:00:00:00</span>
+          <button class="cut__sw" type="button" id="cutRaw" role="switch" aria-checked="true" aria-label="Монтаж"><span>Исходник</span><span>Монтаж</span></button>
+          <button class="cut__snd" type="button" id="cutSnd" aria-pressed="false" aria-label="Звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg><span class="cut__lv" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cut__sndt">Звук</span></button>
+        </div>
+        <div class="cut__tl">
+          <div class="cut__heads" aria-hidden="true">
+            <span></span>
+            <span data-l="titles"><svg viewBox="0 0 16 16"><path d="M3 4V3h10v1M8 3v10M6 13h4"/></svg><b>Титры</b></span>
+            <span data-l="picture"><svg viewBox="0 0 16 16"><path d="M2 3.5h12v9H2zM5 3.5v9M11 3.5v9"/></svg><b>Картинка</b></span>
+            <span data-l="sun"><svg viewBox="0 0 16 16"><path d="M8 3.2 12.8 8 8 12.8 3.2 8z"/></svg><b>Солнце</b></span>
+            <span data-l="sound"><svg viewBox="0 0 16 16"><path d="M2.5 7v2M5.2 4.5v7M8 2.5v11M10.8 5v6M13.5 7v2"/></svg><b>Звук</b></span>
+          </div>
+          <div class="cut__win" id="cutTl">
+            <div class="cut__lanes" id="cutLanes">
+              <div class="cut__ruler" id="cutRuler" aria-hidden="true"></div>
+              <div class="cut__titles" id="cutTitles" aria-hidden="true"></div>
+              <ol class="cut__track" id="cutTrack">
+                <li><button type="button" data-date="02.04.2023" data-file="DSCF2518" data-lane="sun" data-note="Одна точка на экране для всех семи солнц.">Лондон</button></li>
+                <li><button type="button" data-date="03.08.2023" data-file="DSCF5404" data-lane="sound" data-note="Звук приходит раньше картинки.">Анталья</button></li>
+                <li><button type="button" data-date="31.05.2023" data-file="DSCF4031" data-lane="picture" data-note="Снято с рук, выровнено на монтаже.">Вильнюс</button></li>
+                <li><button type="button" data-date="15.02.2023" data-file="DSCF0399" data-lane="picture" data-note="Каждый кадр короче предыдущего.">Порту</button></li>
+                <li><button type="button" data-date="14.07.2025" data-file="DSCF5991" data-lane="picture" data-note="Один цвет на все семь мест.">Ереван</button></li>
+                <li><button type="button" data-date="16.09.2025" data-file="DSCF9307" data-lane="titles" data-note="Титр стоит на месте, и взгляд тоже.">Черногория</button></li>
+                <li><button type="button" data-date="10.07.2025" data-file="DSCF5841" data-lane="" data-note="Шесть склеек. Вы их заметили?">Батуми</button></li>
+              </ol>
+              <svg class="cut__keys" id="cutKeys" aria-hidden="true" preserveAspectRatio="none"></svg>
+              <div class="cut__wave" aria-hidden="true"><svg id="cutWave" preserveAspectRatio="none"></svg><svg id="cutLit" preserveAspectRatio="none"></svg></div>
+            </div>
+            <span class="cut__head" id="cutHead" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. About -->
+  <!-- 4. Photos: one day made of four years, hung on a line by the hour (day.js) -->
+  <section class="day" id="photos" aria-labelledby="day-title">
+    <div class="day__stage" id="dayStage">
+      <div class="day__light" id="dayLight" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="day__clock" id="dayClock" aria-hidden="true"><i></i><i></i><b>:</b><i></i><i></i></div>
+      <div class="day__track" id="dayTrack">
+        <svg class="cord" id="dayCord" aria-hidden="true"><path/></svg>
+        <div class="day__intro">
+          <h2 id="day-title" class="sec-title">Один день из&nbsp;четырёх лет</h2>
+          <p>Каждый снимок висит на своём часу. Места и годы разные, а свет сходится.</p>
+          <span class="day__hint mono" aria-hidden="true"><i></i>Листайте или тяните</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact sheet: film on a light table, and a loupe (sheet.js) -->
+  <section class="stills" id="sheet" aria-labelledby="sheet-title">
+    <div class="wrap sheet">
+      <div class="sheet__l">
+        <h2 id="sheet-title" class="sec-title">Контактный лист</h2>
+        <p class="sheet__note"><span class="on-hover">Ещё кадры, все сняты на Fujifilm. Под лупой они проявляются, клик откроет снимок.</span><span class="on-touch">Ещё кадры, все сняты на Fujifilm. Тяните лупу, и они проявятся. Нажатие откроет снимок.</span></p>
+        <p class="sheet__now" id="sheetNow" aria-hidden="true"><b></b><span class="mono"></span></p>
+      </div>
+      <div class="sheet__r">
+        <div class="table" id="table">
+          <div class="table__film" id="tableFilm"></div>
+          <div class="lens" id="lens" aria-hidden="true"><div class="lens__in" id="lensIn"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. The way in to the story site: you fly through the seven (ui.js; the site itself is _build/story.html) -->
+  <section class="gate" id="gate">
+    <a class="gate__pin" href="story/">
+      <video class="gate__v" poster="../media/v/pt-roca.jpg" data-src="../media/v/pt-roca.mp4" data-xl="../media/v/pt-roca-xl.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <canvas class="gate__mask" id="gateMask" aria-hidden="true"></canvas>
+      <span class="gate__in">
+        <span class="gate__t" role="heading" aria-level="2">Семь стран за&nbsp;пять&nbsp;лет</span>
+        <span class="gate__s"><span>Моя история, рассказанная сайтом. Такие же я делаю о других людях.</span><span class="gate__go">Открыть историю<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 7. About, services, the way we work -->
   <section class="about" id="about" aria-labelledby="about-title">
-    <div class="wrap about__grid">
-      <figure class="about__photo">
-        <img src="../media/ilya-rome.jpg" alt="Илья Иванов на террасе над Римом на закате, за ним город и купол собора" loading="lazy" width="1100" height="1422">
-      </figure>
-      <div class="about__text">
-        <h2 id="about-title" class="sec-title">Привет, я Илья</h2>
-        <p class="about__lead">Начинал со своего канала: сам снимал, сам монтировал и читал график удержания как замечания к сценарию.</p>
-        <p>Теперь делаю то же для других. Монтаж держит темп, титры читаются с телефона, а из одного длинного ролика получается ещё пять коротких. Снимаю людей, города и свет между ними.</p>
-        <dl class="facts">
-          <div><dt class="mono">Где</dt><dd>Европа: Барселона и Париж</dd></div>
-          <div><dt class="mono">Камера</dt><dd>Fujifilm</dd></div>
-          <div><dt class="mono">Монтаж и цвет</dt><dd>DaVinci Resolve</dd></div>
-          <div><dt class="mono">Форматы</dt><dd>16:9, 9:16, фото</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Services and process -->
-  <section class="services" id="services" aria-labelledby="services-title">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="services-title" class="sec-title">Что я делаю</h2>
-        <p class="sec-note">Цену называю после короткого созвона: она зависит от длины, числа съёмочных дней и сроков.</p>
+      <div class="about__grid">
+        <figure class="about__photo"><img src="../media/s/rome.jpg" srcset="../media/s/m/rome.jpg 900w, ../media/s/rome.jpg 1700w" sizes="(max-width: 600px) 100vw, 42vw" alt="Илья Иванов на закате над крышами Рима" loading="lazy" width="1700" height="2198"></figure>
+        <div class="about__text">
+          <h2 id="about-title" class="sec-title">Привет, я Илья</h2>
+          <p class="about__lead">Я начал со своего канала: снимал себя, монтировал каждый ролик и разбирался, почему зритель уходит на третьей минуте.</p>
+          <p class="about__p">Теперь делаю то же самое для других. Сам снимаю, монтирую и фотографирую: от первого созвона до последнего файла.</p>
+          <dl class="facts">
+            <div><dt class="mono">Где</dt><dd>Барселона и Париж</dd></div>
+            <div><dt class="mono">Камера</dt><dd>Fujifilm</dd></div>
+            <div><dt class="mono">Монтаж и цвет</dt><dd>DaVinci Resolve</dd></div>
+          </dl>
+        </div>
       </div>
-      <div class="svc">
-        <details class="svc__item">
-          <summary><span class="svc__n mono">01</span><span class="svc__t">YouTube-ролик под ключ</span><span class="svc__s">Структура, съёмка, монтаж, титры, музыка и обложка. Две правки входят.</span><span class="svc__plus" aria-hidden="true"></span></summary>
-          <ul class="scenes">
-            <li><span class="mono">SC 01</span>Говорящая голова дома в тёплом свете</li>
-            <li><span class="mono">SC 02</span>Разговор на ходу по городу: петличка и никакой съёмочной группы</li>
-            <li><span class="mono">SC 03</span>Би-роллы вашего дня: кофе, рабочий стол, улица, поезд</li>
-            <li><span class="mono">SC 04</span>Холодное начало и титры глав, которые держат зрителя</li>
-            <li><span class="mono">SC 05</span>Портреты для обложки в тот же день</li>
-          </ul>
-        </details>
-        <details class="svc__item">
-          <summary><span class="svc__n mono">02</span><span class="svc__t">Рилсы и шортсы</span><span class="svc__s">Нарезка из длинного видео или съёмка с нуля. 9:16, субтитры и крючок в первую секунду.</span><span class="svc__plus" aria-hidden="true"></span></summary>
-          <ul class="scenes">
-            <li><span class="mono">SC 01</span>Крючок прямо в камеру в первую секунду</li>
-            <li><span class="mono">SC 02</span>Пять шортсов из одного длинного интервью</li>
-            <li><span class="mono">SC 03</span>Вертикальные би-роллы, снятые под 9:16, а не вырезанные из 16:9</li>
-            <li><span class="mono">SC 04</span>Субтитры в ваших шрифтах и цветах</li>
-            <li><span class="mono">SC 05</span>Рилс «город за 60 секунд» к запуску или поездке</li>
-          </ul>
-        </details>
-        <details class="svc__item">
-          <summary><span class="svc__n mono">03</span><span class="svc__t">Фотосъёмка</span><span class="svc__s">Портреты, прогулки по городу, пары. Цветокоррекция каждого отобранного кадра.</span><span class="svc__plus" aria-hidden="true"></span></summary>
-          <ul class="scenes">
-            <li><span class="mono">SC 01</span>Портреты в золотой час на крыше или террасе</li>
-            <li><span class="mono">SC 02</span>Прогулка по Барселоне или Парижу, от улицы до кафе</li>
-            <li><span class="mono">SC 03</span>Портреты в синий час под фонарями</li>
-            <li><span class="mono">SC 04</span>Фото для канала, сайта и прессы</li>
-            <li><span class="mono">SC 05</span>Бэкстейдж-фото на вашей видеосъёмке</li>
-          </ul>
-        </details>
-        <details class="svc__item">
-          <summary><span class="svc__n mono">04</span><span class="svc__t">Монтаж вашего материала</span><span class="svc__s">Присылаете исходники, получаете готовый ролик: без дублей, с цветом, звуком и титрами.</span><span class="svc__plus" aria-hidden="true"></span></summary>
-          <ul class="scenes">
-            <li><span class="mono">SC 01</span>Двухчасовой разговор, собранный в плотные двадцать минут</li>
-            <li><span class="mono">SC 02</span>Телефон и камера в одном цвете</li>
-            <li><span class="mono">SC 03</span>Чистка уличного шума, музыка под голосом</li>
-            <li><span class="mono">SC 04</span>Субтитры и титры</li>
-            <li><span class="mono">SC 05</span>Версии для YouTube, Reels и TikTok из одного монтажа</li>
-          </ul>
-        </details>
-      </div>
-      <div class="flow">
-        <h3 class="flow__title">Как мы работаем</h3>
-        <ol class="flow__list">
-          <li class="station station--brief">
-            <div class="station__vis" aria-hidden="true">
-              <div class="vbrief"><span class="vbrief__l">Имя</span><span class="vbrief__f">Мария</span><span class="vbrief__l">О проекте</span><span class="vbrief__f vbrief__f--type">Влог про Барселону<i></i></span></div>
-            </div>
-            <span class="flow__n">01</span><span class="flow__when mono">Сегодня</span><h4>Заявка</h4><p>Заполните форму ниже. Пары строк достаточно.</p>
-          </li>
-          <li class="station station--call">
-            <div class="station__vis" aria-hidden="true">
-              <svg class="vcall" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="vcall__track"/><circle cx="60" cy="60" r="50" class="vcall__arc" pathLength="60"/><text x="60" y="66" text-anchor="middle">20:00</text></svg>
-            </div>
-            <span class="flow__n">02</span><span class="flow__when mono">В течение дня</span><h4>Созвон</h4><p>Двадцать минут, чтобы договориться о формате, датах и цене.</p>
-          </li>
-          <li class="station station--shoot">
-            <div class="station__vis" aria-hidden="true">
-              <div class="vshoot" style="--img:url(../media/v/terrace-sm.jpg)"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="vshoot__rec mono">REC 00:12</span><span class="vshoot__iso mono">ISO 400 · 1/50</span></div>
-            </div>
-            <span class="flow__n">03</span><span class="flow__when mono">День съёмки</span><h4>Съёмка</h4><p>Снимаю вместе с вами или беру ваши исходники.</p>
-          </li>
-          <li class="station station--edit">
-            <div class="station__vis" aria-hidden="true">
-              <div class="vedit"><span style="--x:4%;--w:30%"></span><span style="--x:36%;--w:18%"></span><span style="--x:56%;--w:38%"></span><span class="t" style="--x:10%;--w:22%"></span><span class="t" style="--x:60%;--w:16%"></span><span class="a" style="--x:0%;--w:96%"></span><b></b></div>
-            </div>
-            <span class="flow__n">04</span><span class="flow__when mono">Сдача</span><h4>Монтаж</h4><p>Первая версия, две правки и файлы под каждую площадку.</p>
-          </li>
+
+      <div class="svc" id="services">
+        <div class="svc__head"><h3 class="svc__title">Что я делаю</h3><p class="sec-note">Цену называю после короткого созвона: она зависит от длины, числа съёмочных дней и сроков.</p></div>
+        <ul class="svc__list" id="svcList">
+          <li><a href="#contact" data-pick="YouTube-ролик"><span class="svc__t">YouTube-ролик под ключ</span><span class="svc__s">Структура, съёмка, монтаж, титры, музыка и обложка.</span></a></li>
+          <li><a href="#contact" data-pick="Рилсы и шортсы"><span class="svc__t">Рилсы и шортсы</span><span class="svc__s">Нарезка из вашего длинного видео или съёмка с нуля, с субтитрами.</span></a></li>
+          <li><a href="#contact" data-pick="Фотосъёмка"><span class="svc__t">Фотосъёмка</span><span class="svc__s">Портреты, прогулки по городу, пары. Цвет в каждом отобранном кадре.</span></a></li>
+          <li><a href="#contact" data-pick="Монтаж материала"><span class="svc__t">Монтаж вашего материала</span><span class="svc__s">Вы присылаете файлы и получаете готовый фильм.</span></a></li>
+          <li><a href="yours/"><span class="svc__t">Сайт-история</span><span class="svc__s">Прогулка, фото, короткий фильм и сайт, который рассказывает вашу историю.</span></a></li>
+        </ul>
+        <ol class="steps" aria-label="Как мы работаем">
+          <li><span class="mono">Сегодня</span><b>Вы пишете две строчки</b></li>
+          <li><span class="mono">В течение дня</span><b>Созваниваемся на двадцать минут</b></li>
+          <li><span class="mono">День съёмки</span><b>Снимаю я или вы присылаете материал</b></li>
+          <li><span class="mono">Сдача</span><b>Первая версия и два круга правок</b></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 7. Contact -->
+  <!-- 8. Contact -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact__grid">
       <div class="contact__intro">
@@ -285,7 +263,7 @@
             <label class="chip"><input type="checkbox" name="services" value="YouTube-ролик"><span>YouTube-ролик</span></label>
             <label class="chip"><input type="checkbox" name="services" value="Рилсы и шортсы"><span>Рилсы и шортсы</span></label>
             <label class="chip"><input type="checkbox" name="services" value="Фотосъёмка"><span>Фотосъёмка</span></label>
-            <label class="chip"><input type="checkbox" name="services" value="Монтаж материала"><span>Монтаж материала</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Монтаж материала"><span>Монтаж вашего материала</span></label>
           </div>
         </fieldset>
         <fieldset class="field">
@@ -313,10 +291,10 @@
 <footer class="foot">
   <div class="wrap">
     <nav class="foot__links" aria-label="Контакты">
-      <a class="link" id="footMail" href="mailto:vonavilya@gmail.com">Почта</a>
-      <a class="link" id="footTg" href="https://t.me/" rel="noopener">Телеграм</a>
-      <a class="link" id="footYt" href="https://www.youtube.com/" rel="noopener">YouTube</a>
-      <a class="link" id="footIg" href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a class="link" id="footMail" href="mailto:vonavilya@gmail.com">vonavilya@gmail.com</a>
+      <a class="link" id="footTg" data-social="telegram" href="https://t.me/vonavilya" target="_blank" rel="noopener">Телеграм</a>
+      <a class="link" id="footYt" data-social="youtube" href="https://www.youtube.com/@vonavilya" target="_blank" rel="noopener">YouTube</a>
+      <a class="link" id="footIg" data-social="instagram" href="https://www.instagram.com/vonavilya/" target="_blank" rel="noopener">Instagram</a>
     </nav>
     <p class="foot__word" aria-hidden="true">Илья Иванов</p>
     <p class="foot__copy mono"><span>IVANOV 400</span><span>Барселона · Париж · <span id="year"></span></span></p>
@@ -327,9 +305,11 @@
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
   <div class="viewer__bar">
     <span class="mono" id="vNum"></span>
-    <button class="viewer__close" type="button" id="vClose" aria-label="Закрыть проект">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+    <span class="viewer__marks" id="vMarks" aria-hidden="true"></span>
+    <span class="viewer__ctl">
+      <button class="scrub__btn viewer__btn" type="button" id="vPause" aria-label="Пауза" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <button class="scrub__btn viewer__btn" type="button" id="vClose" aria-label="Закрыть проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </span>
   </div>
   <div class="viewer__stage" id="vStage"></div>
   <div class="viewer__info">
@@ -345,10 +325,13 @@
   </div>
 </div>
 
-<script>window.ROOT = "../";</script>
+<script>window.ROOT = "../"; window.L10N = {"openNow":"Открыть проект с плёнки","play":"Запустить плёнку","pause":"Остановить плёнку","open":"Открыть проект","photo":"фото","errName":"Напишите, как к вам обращаться","errContact":"Оставьте почту или ник в Телеграме","errTypo":"Похоже на опечатку: нужна почта вида name@mail.ru или ник вида @username","sending":"Отправляем…","send":"Отправить заявку","got":"Получено.","fail":"Не получилось отправить. Напишите на \u003ca class=\"link\" href=\"mailto:{mail}\">{mail}\u003c/a> или попробуйте ещё раз.","subject":"Заявка с сайта: ","sentTitle":"Заявка у меня!","sentText":"Спасибо, {name}. Отвечу в течение дня и предложу время для созвона.","again":"Отправить ещё одну"};</script>
 <script src="../config.js"></script>
 <script src="../projects.js"></script>
 <script src="../app.js"></script>
+<script src="../cut.js"></script>
+<script src="../day.js"></script>
+<script src="../sheet.js"></script>
 <script src="../ui.js"></script>
 <script type="module" src="../film.js"></script>
 </body>
