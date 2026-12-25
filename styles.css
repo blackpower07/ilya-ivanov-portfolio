@@ -355,9 +355,9 @@ html[lang="ru"] .sheet__l .sec-title { font-size: clamp(36px, 3.55vw, 72px); }
 .gate__s { display: grid; gap: 22px; justify-items: start; font-size: 19px; line-height: 1.4; }
 .gate__go { display: inline-flex; align-items: center; gap: 14px; height: 54px; padding: 0 22px 0 26px; border-radius: 27px; background: #F2EEE6; color: var(--ink); font-size: 17px; font-weight: 500; white-space: nowrap; transition: background .25s; }
 .gate__pin:hover .gate__go { background: var(--amber); } .gate__pin:hover .gate__go svg { transform: translateX(4px); }
-/* no frame round the block, ever: keyboard focus shows on the button instead */
-.gate .gate__pin, .gate .gate__pin:is(:hover, :focus, :focus-visible, :active) { outline: 0 !important; border: 0 !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
-.gate__pin:focus-visible .gate__go { background: var(--amber); }
+/* the link covers the block but starts 1px in, see page.html; keyboard focus shows on the button */
+.gate__a { position: absolute; z-index: 4; inset: 0 1px; outline: none !important; -webkit-tap-highlight-color: transparent; }
+.gate__a:focus-visible ~ .gate__in .gate__go { background: var(--amber); }
 
 /* ---------- About, services, steps ---------- */
 .about { padding: clamp(72px, 7.4vw, 120px) 0; }

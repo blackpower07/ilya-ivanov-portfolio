@@ -191,14 +191,16 @@
 
   <!-- 6. The way in to the story site: you fly through the seven (ui.js; the site itself is _build/story.html) -->
   <section class="gate" id="gate">
-    <a class="gate__pin" href="story/">
+    <div class="gate__pin">
       <video class="gate__v" poster="../media/v/pt-roca.jpg" data-src="../media/v/pt-roca.mp4" data-xl="../media/v/pt-roca-xl.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       <canvas class="gate__mask" id="gateMask" aria-hidden="true"></canvas>
+      <!-- the link stands 1px off the left edge: ad blockers (Urban VPN) take a full-width link for an ad and put a red frame on it -->
+      <a class="gate__a" href="story/" aria-label="Открыть историю"></a>
       <span class="gate__in">
         <span class="gate__t" role="heading" aria-level="2">Семь стран за&nbsp;пять&nbsp;лет</span>
         <span class="gate__s"><span>Моя история, рассказанная сайтом. Такие же я делаю о других людях.</span><span class="gate__go">Открыть историю<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></span>
       </span>
-    </a>
+    </div>
   </section>
 
   <!-- 7. About, services, the way we work -->
